@@ -1,7 +1,7 @@
 import type { Album, BookingInquiry, ModelProfile } from '../types/portfolio';
 import { INITIAL_ALBUMS, INITIAL_PROFILE } from '../data/portfolioData';
 
-const ALBUMS_KEY = 'tera_tran_albums_v4';
+const ALBUMS_KEY = 'tera_tran_albums_v5';
 const PROFILE_KEY = 'tera_tran_profile_v4';
 const INQUIRIES_KEY = 'tera_tran_inquiries_v1';
 
@@ -13,10 +13,14 @@ export function loadAlbums(): Album[] {
     if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_ALBUMS;
     return parsed
       .map((item, idx) => {
-        const fallback = INITIAL_ALBUMS[idx % INITIAL_ALBUMS.length];
+        const fallback =
+          INITIAL_ALBUMS.find((a) => a.id === item.id) ??
+          INITIAL_ALBUMS[idx % INITIAL_ALBUMS.length];
         return {
           ...fallback,
           ...item,
+          chapter: item.chapter ?? fallback.chapter,
+          category: item.category ?? fallback.category,
           palette: item.palette ?? fallback.palette,
           galleryStyle: item.galleryStyle ?? fallback.galleryStyle,
         };

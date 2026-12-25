@@ -10,7 +10,9 @@ import {
   CircularEditionSeal,
   EditorialCornerBrackets,
   EditorialRule,
+  PointerDrift,
   RegistrationMark,
+  SculpturalSphere3D,
 } from './EditorialMotifs';
 
 interface ContactBookingSectionProps {
@@ -90,40 +92,56 @@ export function ContactBookingSection({
   return (
     <section
       id="lien-he"
-      className="film-grain relative overflow-hidden bg-[#070709] py-24 text-[#F2EDE4] sm:py-28 lg:py-32"
+      className="film-grain relative overflow-x-clip bg-[#070709] py-24 text-[#F2EDE4] sm:py-28 lg:py-32"
       style={{
         backgroundImage:
-          'radial-gradient(ellipse 58% 54% at 14% 24%, rgba(90, 13, 31, 0.48), transparent 66%), radial-gradient(ellipse 50% 52% at 88% 76%, rgba(14, 35, 104, 0.36), transparent 66%), linear-gradient(155deg, #1E070D 0%, #0A090D 56%, #070709 100%)',
+          'radial-gradient(ellipse 56% 52% at 14% 24%, rgba(90, 13, 31, 0.46), transparent 66%), radial-gradient(ellipse 48% 50% at 88% 76%, rgba(14, 35, 104, 0.34), transparent 66%), linear-gradient(155deg, #1E070D 0%, #0A090D 56%, #070709 100%)',
       }}
     >
       <ArchitecturalGridOverlay tone="dark" />
 
-      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left editorial booking ledger */}
+      {/* Subtle sculptural orb strictly behind lower-left margin */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-20 z-0 hidden opacity-25 lg:block"
+      >
+        <PointerDrift strength={12}>
+          <SculpturalSphere3D id="contact-orb" tone="burgundy" className="h-64 w-64" />
+        </PointerDrift>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        {/* Clean Section Heading Band with Seal in its own dedicated slot */}
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 border-b border-[#F2EDE4]/14 pb-8">
+          <div>
+            <div className="flex items-center gap-2.5 text-[11px] tracking-[0.24em] text-[#D4BE98]">
+              <RegistrationMark className="h-3.5 w-3.5" />
+              <span>Liên hệ &amp; Booking</span>
+            </div>
+            <h2 className="font-display mt-3 text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.98] font-medium">
+              <span className="text-[#F2EDE4]">Cùng kiến tạo </span>
+              <span className="text-chrome font-normal italic">dấu ấn mới</span>
+            </h2>
+          </div>
+          <CircularEditionSeal
+            id="booking-header-seal"
+            text="BOOKING • HANOI • TERA TRẦN • "
+            color="#D4BE98"
+            className="hidden h-20 w-20 opacity-65 sm:block"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Left editorial contact column */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
-              <div className="flex items-center gap-2.5 text-[11px] tracking-[0.24em] text-[#D4BE98]">
-                <RegistrationMark className="h-3.5 w-3.5" />
-                <span>Liên hệ &amp; Booking</span>
-              </div>
-
-              <h2 className="font-display mt-3 text-[clamp(2.8rem,5.6vw,4.8rem)] leading-[0.96] font-medium">
-                <span className="text-[#F2EDE4]">Cùng kiến tạo </span>
-                <span className="text-chrome font-normal italic">
-                  dấu ấn mới
-                </span>
-              </h2>
-
-              <EditorialRule color="rgba(212, 190, 152, 0.4)" className="my-6 max-w-xs" />
-
-              <p className="max-w-md text-sm leading-relaxed text-[#C9CDD6]/80">
+              <p className="max-w-md text-sm leading-[1.8] text-[#C9CDD6]/82">
                 Nhận lời mời chụp ảnh lookbook, editorial, chân dung nghệ thuật,
                 Việt phục, quảng cáo thương mại và các chiến dịch sáng tạo tại
                 Hà Nội hoặc di chuyển theo lịch trình.
               </p>
 
-              <div className="mt-10 divide-y divide-[#F2EDE4]/14 border-y border-[#F2EDE4]/14 text-sm">
+              <div className="mt-9 divide-y divide-[#F2EDE4]/14 border-y border-[#F2EDE4]/14 text-sm">
                 <div className="flex items-center justify-between gap-4 py-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <Mail
@@ -188,8 +206,7 @@ export function ContactBookingSection({
                 </div>
               </div>
 
-              {/* Honest social links list */}
-              <div className="mt-8">
+              <div className="mt-9">
                 <p className="text-[11px] tracking-[0.2em] text-[#D4BE98]">
                   Mạng xã hội
                 </p>
@@ -220,26 +237,21 @@ export function ContactBookingSection({
               </div>
             </div>
 
-            <blockquote className="font-editorial mt-12 text-2xl leading-snug italic text-[#D8CFC0] sm:text-3xl">
+            <EditorialRule color="rgba(212, 190, 152, 0.3)" className="my-8 max-w-xs" />
+            <blockquote className="font-editorial text-2xl leading-snug italic text-[#D8CFC0]">
               “{profile.closingQuote}”
             </blockquote>
           </div>
 
-          {/* Right column: Dark glass luxury casting brief form */}
+          {/* Right column: Unobstructed Dark Glass Booking Form */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-            className="relative border border-[#F2EDE4]/16 bg-[#0E0D11]/82 p-6 backdrop-blur-xl sm:p-9 lg:col-span-7 lg:p-11"
+            className="relative border border-[#F2EDE4]/16 bg-[#0E0D11]/88 p-6 backdrop-blur-xl sm:p-9 lg:col-span-7 lg:p-11"
           >
-            <EditorialCornerBrackets color="rgba(212, 190, 152, 0.5)" />
-            <CircularEditionSeal
-              id="booking-seal"
-              text="BOOKING • HANOI • TERA TRẦN • "
-              color="#D4BE98"
-              className="pointer-events-none absolute -top-10 -right-8 hidden h-24 w-24 opacity-55 lg:block"
-            />
+            <EditorialCornerBrackets color="rgba(212, 190, 152, 0.45)" />
 
             <h3 className="font-display text-3xl font-normal italic text-[#F2EDE4]">
               Gửi yêu cầu đặt lịch chụp

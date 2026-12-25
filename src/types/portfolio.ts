@@ -10,14 +10,35 @@ export interface MediaItem {
   poster?: string;
 }
 
+export type AlbumChapterId =
+  | 'fashion-editorial'
+  | 'vietnamese-heritage'
+  | 'dark-asian-editorial'
+  | 'dreamy-artistic-portrait'
+  | 'seasonal-editorial';
+
 export type AlbumCategory =
   | 'Tất cả'
-  | 'Thời trang'
-  | 'Truyền thống'
-  | 'Nghệ thuật'
-  | 'Chân dung'
-  | 'Đường phố'
-  | 'Lễ hội';
+  | 'Fashion Editorial'
+  | 'Vietnamese Heritage'
+  | 'Dark Asian Editorial'
+  | 'Dreamy & Artistic Portrait'
+  | 'Seasonal Editorial';
+
+export interface AlbumChapterMeta {
+  id: AlbumChapterId;
+  chapterNumber: string;
+  category: Exclude<AlbumCategory, 'Tất cả'>;
+  title: string;
+  vietnameseLabel: string;
+  intro: string;
+  moodNote: string;
+  paletteSwatches: string[];
+  accentColor: string;
+  bgColor: string;
+  textColor: string;
+  lightSurface?: boolean;
+}
 
 export type AlbumLayout = 'magazine' | 'fullbleed' | 'horizontal' | 'asymmetric';
 
@@ -59,6 +80,7 @@ export interface Album {
   order: number;
   numberLabel: string;
   title: string;
+  chapter: AlbumChapterId;
   category: Exclude<AlbumCategory, 'Tất cả'>;
   categoryDetail: string;
   year: string;

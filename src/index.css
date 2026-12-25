@@ -115,6 +115,26 @@
   background-size: 120px 100%, 24px 24px;
 }
 
+/* Subtle handmade Vietnamese do-paper texture for Chapter 02 */
+.heritage-paper {
+  background-image:
+    radial-gradient(rgba(201, 164, 107, 0.085) 0.8px, transparent 0),
+    linear-gradient(120deg, rgba(201, 164, 107, 0.04) 0%, transparent 48%, rgba(24, 61, 59, 0.08) 100%);
+  background-size: 28px 28px, 100% 100%;
+}
+
+/* Smoked dark architectural glass panel for Chapter 03 */
+.smoked-glass-plate {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(110, 15, 36, 0.09) 55%, rgba(8, 8, 12, 0.45) 100%);
+  backdrop-filter: blur(10px);
+}
+
+/* Frosted vellum mat backing for Chapter 04 */
+.vellum-mat {
+  background: linear-gradient(145deg, rgba(255, 253, 249, 0.72) 0%, rgba(232, 226, 217, 0.56) 100%);
+  backdrop-filter: blur(8px);
+}
+
 /* Architectural vertical text */
 .writing-vertical {
   writing-mode: vertical-rl;

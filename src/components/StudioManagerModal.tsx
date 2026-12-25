@@ -9,7 +9,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { ALBUM_CATEGORIES } from '../data/portfolioData';
+import { ALBUM_CATEGORIES, ALBUM_CHAPTERS } from '../data/portfolioData';
 import type {
   Album,
   AlbumCategory,
@@ -67,7 +67,8 @@ export function StudioManagerModal({
       order: albums.length + 1,
       numberLabel: nextNum,
       title: `Bộ ảnh mới ${nextNum}`,
-      category: 'Thời trang',
+      chapter: 'fashion-editorial',
+      category: 'Fashion Editorial',
       categoryDetail: 'Concept mới',
       year: String(new Date().getFullYear()),
       shortDesc: 'Mô tả ngắn cho bộ ảnh mới.',
@@ -328,14 +329,19 @@ export function StudioManagerModal({
                       </span>
                       <select
                         value={selected.category}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          const nextCategory = e.target.value as Exclude<
+                            AlbumCategory,
+                            'Tất cả'
+                          >;
+                          const matchedChapter = ALBUM_CHAPTERS.find(
+                            (ch) => ch.category === nextCategory
+                          );
                           updateAlbum(selected.id, {
-                            category: e.target.value as Exclude<
-                              AlbumCategory,
-                              'Tất cả'
-                            >,
-                          })
-                        }
+                            category: nextCategory,
+                            chapter: matchedChapter?.id ?? selected.chapter,
+                          });
+                        }}
                         className="w-full border border-[#F2EDE4]/16 bg-[#070709] px-3 py-2 text-sm text-[#F2EDE4] focus:border-[#D4BE98] focus:outline-none"
                       >
                         {VALID_CATEGORIES.map((c) => (
