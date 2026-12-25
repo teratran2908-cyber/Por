@@ -42,10 +42,14 @@ interface AlbumGalleryProps {
   onCursorLabel: (label: string | null, color?: string | null) => void;
 }
 
-function getPreviewFrames(album: Album, count: number): string[] {
+function getPreviewFrames(
+  album: Album,
+  count: number,
+  excludeSrcs: string[] = []
+): string[] {
   const unique = album.media
     .map((m) => m.src)
-    .filter((src) => src !== album.coverImage);
+    .filter((src) => src !== album.coverImage && !excludeSrcs.includes(src));
   return unique.slice(0, count);
 }
 
@@ -318,29 +322,51 @@ function FashionEditorialChapter({
           rightSlot={
             waterfall ? (
               <div className="flex items-end justify-end gap-5">
-                <div className="hidden w-28 shrink-0 sm:block">
-                  <PointerDrift strength={6}>
-                    <div className="aspect-[3/4] overflow-hidden border border-[#C9CDD6]/28 bg-[#141722] p-1">
-                      <SafeMedia
-                        src={street?.media[1]?.src ?? './images/albums/01/02.jpg'}
-                        alt="Khung hình phụ Ánh Đèn Sau Phố"
-                        objectPosition="50% 18%"
-                      />
-                    </div>
-                  </PointerDrift>
-                </div>
+                {street && (
+                  <div className="hidden w-28 shrink-0 sm:block">
+                    <PointerDrift strength={6}>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(street)}
+                        onMouseEnter={() => onCursor('Mở bộ ảnh', street.palette.accent)}
+                        onMouseLeave={() => onCursor(null, null)}
+                        aria-label={`Mở bộ ảnh ${street.title}`}
+                        className="group/opener block w-full cursor-pointer overflow-hidden border border-[#C9CDD6]/28 bg-[#141722] p-1 transition-colors hover:border-[#D4BE98]"
+                      >
+                        <div className="aspect-[3/4] overflow-hidden">
+                          <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.06]">
+                            <SafeMedia
+                              src="./images/albums/01/05.jpg"
+                              alt={`Khung hình phụ ${street.title}`}
+                              objectPosition="50% 24%"
+                            />
+                          </div>
+                        </div>
+                      </button>
+                    </PointerDrift>
+                  </div>
+                )}
                 <div className="relative w-full max-w-[290px]">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-2.5 -right-2.5 h-full w-full border border-[#9E1A33]/45 bg-[#9E1A33]/12"
                   />
-                  <div className="relative z-10 aspect-[4/3] overflow-hidden border border-[#F2EDE4]/24 bg-[#171216]">
-                    <SafeMedia
-                      src={waterfall.media[1]?.src ?? waterfall.coverImage}
-                      alt="Ảnh tuyên ngôn Fashion Editorial"
-                      objectPosition="50% 18%"
-                    />
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(waterfall)}
+                    onMouseEnter={() => onCursor('Mở bộ ảnh', waterfall.palette.accent)}
+                    onMouseLeave={() => onCursor(null, null)}
+                    aria-label={`Mở bộ ảnh ${waterfall.title}`}
+                    className="group/opener relative z-10 block aspect-[4/3] w-full cursor-pointer overflow-hidden border border-[#F2EDE4]/24 bg-[#171216] transition-colors hover:border-[#D4BE98]"
+                  >
+                    <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.05]">
+                      <SafeMedia
+                        src={waterfall.media[1]?.src ?? waterfall.coverImage}
+                        alt={`Ảnh tuyên ngôn ${waterfall.title}`}
+                        objectPosition="50% 22%"
+                      />
+                    </div>
+                  </button>
                 </div>
               </div>
             ) : null
@@ -409,7 +435,10 @@ function FashionEditorialChapter({
                   <FashionCropCrosshair className="h-5 w-5" />
                 </div>
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
-                  {getPreviewFrames(street, 2).map((src, i) => (
+                  {getPreviewFrames(street, 2, [
+                    './images/albums/01/02.jpg',
+                    './images/albums/01/03.jpg',
+                  ]).map((src, i) => (
                     <PointerDrift
                       key={src}
                       strength={4}
@@ -418,14 +447,18 @@ function FashionEditorialChapter({
                       <button
                         type="button"
                         onClick={() => onSelect(street)}
-                        className="block w-full cursor-pointer overflow-hidden border border-[#C9CDD6]/22 bg-[#121625] p-1.5 transition-colors hover:border-[#C9CDD6]/55"
+                        onMouseEnter={() => onCursor('Mở bộ ảnh', street.palette.accent)}
+                        onMouseLeave={() => onCursor(null, null)}
+                        className="group/preview block w-full cursor-pointer overflow-hidden border border-[#C9CDD6]/22 bg-[#121625] p-1.5 transition-colors hover:border-[#C9CDD6]/55"
                       >
                         <div className="aspect-[4/3] w-full overflow-hidden">
-                          <SafeMedia
-                            src={src}
-                            alt={`${street.title} khung phụ ${i + 1}`}
-                            objectPosition="50% 18%"
-                          />
+                          <div className="h-full w-full transition-transform duration-700 group-hover/preview:scale-[1.05]">
+                            <SafeMedia
+                              src={src}
+                              alt={`${street.title} khung phụ ${i + 1}`}
+                              objectPosition="50% 22%"
+                            />
+                          </div>
                         </div>
                       </button>
                     </PointerDrift>
@@ -604,15 +637,24 @@ function VietnameseHeritageChapter({
                 <HeritageBronzeSeal label="VĂN HÓA · VIỆT PHỤC · ÁO DÀI" />
               </div>
               {mongCo && (
-                <div className="relative overflow-hidden border border-[#C9A46B]/40 bg-[#1B1012] p-2">
+                <button
+                  type="button"
+                  onClick={() => onSelect(mongCo)}
+                  onMouseEnter={() => onCursor('Mở di sản', mongCo.palette.accent)}
+                  onMouseLeave={() => onCursor(null, null)}
+                  aria-label={`Mở bộ ảnh ${mongCo.title}`}
+                  className="group/opener relative block w-full cursor-pointer overflow-hidden border border-[#C9A46B]/40 bg-[#1B1012] p-2 transition-colors hover:border-[#C9A46B]"
+                >
                   <div className="aspect-[16/9] overflow-hidden">
-                    <SafeMedia
-                      src={mongCo.media[1]?.src ?? mongCo.coverImage}
-                      alt="Không gian kiến trúc cổ Việt Nam"
-                      objectPosition="50% 35%"
-                    />
+                    <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.05]">
+                      <SafeMedia
+                        src={mongCo.media[1]?.src ?? mongCo.coverImage}
+                        alt={`Không gian kiến trúc cổ Việt Nam — ${mongCo.title}`}
+                        objectPosition="50% 35%"
+                      />
+                    </div>
                   </div>
-                </div>
+                </button>
               )}
             </div>
           }
@@ -759,15 +801,24 @@ function DarkAsianEditorialChapter({
           albumCount={albums.length}
           rightSlot={
             huyenAnh ? (
-              <div className="smoked-glass-plate border border-[#AEB4C2]/22 p-2">
+              <button
+                type="button"
+                onClick={() => onSelect(huyenAnh)}
+                onMouseEnter={() => onCursor('Bước vào', huyenAnh.palette.accent)}
+                onMouseLeave={() => onCursor(null, null)}
+                aria-label={`Mở bộ ảnh ${huyenAnh.title}`}
+                className="group/opener smoked-glass-plate block w-full cursor-pointer border border-[#AEB4C2]/22 p-2 transition-colors hover:border-[#C96476]"
+              >
                 <div className="aspect-[16/10] overflow-hidden">
-                  <SafeMedia
-                    src={huyenAnh.media[2]?.src ?? huyenAnh.coverImage}
-                    alt="Màn mở đầu điện ảnh Á Đông"
-                    objectPosition="50% 25%"
-                  />
+                  <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.05]">
+                    <SafeMedia
+                      src={huyenAnh.media[2]?.src ?? huyenAnh.coverImage}
+                      alt={`Màn mở đầu điện ảnh Á Đông — ${huyenAnh.title}`}
+                      objectPosition="50% 25%"
+                    />
+                  </div>
                 </div>
-              </div>
+              </button>
             ) : null
           }
         />
@@ -981,15 +1032,24 @@ function DreamyPortraitChapter({
           rightSlot={
             giacMo ? (
               <div className="flex justify-end">
-                <div className="vellum-mat border border-[#161517]/12 p-2.5 shadow-[0_24px_48px_-26px_rgba(22,21,23,0.22)]">
-                  <div className="w-44 overflow-hidden rounded-t-full aspect-[3/4] sm:w-52">
-                    <SafeMedia
-                      src={giacMo.coverImage}
-                      alt="Chân dung mở đầu Dreamy & Artistic Portrait"
-                      objectPosition="50% 16%"
-                    />
+                <button
+                  type="button"
+                  onClick={() => onSelect(giacMo)}
+                  onMouseEnter={() => onCursor('Mở bộ ảnh', '#161517')}
+                  onMouseLeave={() => onCursor(null, null)}
+                  aria-label={`Mở bộ ảnh ${giacMo.title}`}
+                  className="group/opener vellum-mat block cursor-pointer border border-[#161517]/12 p-2.5 shadow-[0_24px_48px_-26px_rgba(22,21,23,0.22)] transition-colors hover:border-[#161517]/40"
+                >
+                  <div className="aspect-[3/4] w-44 overflow-hidden rounded-t-full sm:w-52">
+                    <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.05]">
+                      <SafeMedia
+                        src={giacMo.coverImage}
+                        alt={`Chân dung mở đầu Dreamy & Artistic Portrait — ${giacMo.title}`}
+                        objectPosition="50% 16%"
+                      />
+                    </div>
                   </div>
-                </div>
+                </button>
               </div>
             ) : null
           }
@@ -1230,24 +1290,42 @@ function SeasonalEditorialChapter({
           rightSlot={
             redXmas && thoNoel ? (
               <div className="flex justify-end gap-3">
-                <div className="w-28 overflow-hidden border border-[#D4BE98]/40 bg-[#4A0B18] p-1 sm:w-32">
+                <button
+                  type="button"
+                  onClick={() => onSelect(redXmas)}
+                  onMouseEnter={() => onCursor('Mở bộ ảnh', '#D4BE98')}
+                  onMouseLeave={() => onCursor(null, null)}
+                  aria-label={`Mở bộ ảnh ${redXmas.title}`}
+                  className="group/opener block w-28 cursor-pointer overflow-hidden border border-[#D4BE98]/40 bg-[#4A0B18] p-1 transition-colors hover:border-[#F4F2EE] sm:w-32"
+                >
                   <div className="aspect-[3/4] overflow-hidden">
-                    <SafeMedia
-                      src={redXmas.media[2]?.src ?? redXmas.coverImage}
-                      alt="Màu đỏ mùa đông"
-                      objectPosition="50% 18%"
-                    />
+                    <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.06]">
+                      <SafeMedia
+                        src={redXmas.media[2]?.src ?? redXmas.coverImage}
+                        alt={`Mở bộ ảnh ${redXmas.title}`}
+                        objectPosition="50% 18%"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="mt-6 w-28 overflow-hidden border border-[#D8DDE6]/40 bg-[#1B1F29] p-1 sm:w-32">
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelect(thoNoel)}
+                  onMouseEnter={() => onCursor('Mở bộ ảnh', '#D8DDE6')}
+                  onMouseLeave={() => onCursor(null, null)}
+                  aria-label={`Mở bộ ảnh ${thoNoel.title}`}
+                  className="group/opener mt-6 block w-28 cursor-pointer overflow-hidden border border-[#D8DDE6]/40 bg-[#1B1F29] p-1 transition-colors hover:border-[#F4F2EE] sm:w-32"
+                >
                   <div className="aspect-[3/4] overflow-hidden">
-                    <SafeMedia
-                      src={thoNoel.media[1]?.src ?? thoNoel.coverImage}
-                      alt="Màu bạc mùa đông"
-                      objectPosition="50% 18%"
-                    />
+                    <div className="h-full w-full transition-transform duration-700 group-hover/opener:scale-[1.06]">
+                      <SafeMedia
+                        src={thoNoel.media[1]?.src ?? thoNoel.coverImage}
+                        alt={`Mở bộ ảnh ${thoNoel.title}`}
+                        objectPosition="50% 18%"
+                      />
+                    </div>
                   </div>
-                </div>
+                </button>
               </div>
             ) : null
           }

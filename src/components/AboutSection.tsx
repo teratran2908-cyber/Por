@@ -13,9 +13,10 @@ import {
 interface AboutSectionProps {
   profile: ModelProfile;
   onBook: () => void;
+  onOpenAlbumById?: (albumId: string) => void;
 }
 
-export function AboutSection({ profile, onBook }: AboutSectionProps) {
+export function AboutSection({ profile, onBook, onOpenAlbumById }: AboutSectionProps) {
   const specs = [
     { label: 'Họ và tên', value: profile.fullName },
     { label: 'Nghệ danh', value: profile.stageName },
@@ -57,22 +58,33 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
               transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
               className="col-span-12 sm:col-span-8 lg:col-span-12"
             >
-              <ArchitecturalPlateFrame
-                borderColor="rgba(18, 16, 18, 0.24)"
-                offsetColor="rgba(17, 16, 20, 0.08)"
+              <button
+                type="button"
+                onClick={() => onOpenAlbumById?.('ngay-xuan')}
+                aria-label="Mở bộ ảnh Ngày Xuân"
+                className="group block w-full cursor-pointer text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#5A0D1F]"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#DDD5C7]">
-                  <SafeMedia
-                    src={profile.portraitImage}
-                    alt={`Chân dung ${profile.stageName}`}
-                    objectPosition="50% 18%"
-                  />
-                </div>
-              </ArchitecturalPlateFrame>
-              <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[#4E463F]">
-                <span>Chân dung Áo dài</span>
-                <span className="tabular-nums text-[#5A0D1F]">09 / 03</span>
-              </figcaption>
+                <ArchitecturalPlateFrame
+                  borderColor="rgba(18, 16, 18, 0.24)"
+                  offsetColor="rgba(17, 16, 20, 0.08)"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#DDD5C7]">
+                    <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]">
+                      <SafeMedia
+                        src={profile.portraitImage}
+                        alt={`Chân dung ${profile.stageName}`}
+                        objectPosition="50% 18%"
+                      />
+                    </div>
+                  </div>
+                </ArchitecturalPlateFrame>
+                <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[#4E463F]">
+                  <span className="transition-colors group-hover:text-[#5A0D1F]">
+                    Chân dung Áo dài · Ngày Xuân
+                  </span>
+                  <span className="tabular-nums text-[#5A0D1F]">09 / 03</span>
+                </figcaption>
+              </button>
             </motion.figure>
 
             <motion.figure
@@ -82,22 +94,33 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
               transition={{ duration: 0.78, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="col-span-8 sm:col-span-4 lg:col-span-7 lg:mt-4"
             >
-              <ArchitecturalPlateFrame
-                borderColor="rgba(14, 35, 104, 0.32)"
-                offsetColor="rgba(14, 35, 104, 0.08)"
+              <button
+                type="button"
+                onClick={() => onOpenAlbumById?.('mong-co')}
+                aria-label="Mở bộ ảnh Mộng Cổ"
+                className="group block w-full cursor-pointer text-left focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#0E2368]"
               >
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#DDD5C7]">
-                  <SafeMedia
-                    src={profile.secondaryPortrait}
-                    alt="Tera Trần trong Việt phục"
-                    objectPosition="50% 18%"
-                  />
-                </div>
-              </ArchitecturalPlateFrame>
-              <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[#4E463F]">
-                <span>Việt phục</span>
-                <span className="tabular-nums text-[#0E2368]">02 / 03</span>
-              </figcaption>
+                <ArchitecturalPlateFrame
+                  borderColor="rgba(14, 35, 104, 0.32)"
+                  offsetColor="rgba(14, 35, 104, 0.08)"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#DDD5C7]">
+                    <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]">
+                      <SafeMedia
+                        src={profile.secondaryPortrait}
+                        alt="Tera Trần trong Việt phục"
+                        objectPosition="50% 18%"
+                      />
+                    </div>
+                  </div>
+                </ArchitecturalPlateFrame>
+                <figcaption className="mt-3 flex items-center justify-between text-[11px] tracking-[0.14em] text-[#4E463F]">
+                  <span className="transition-colors group-hover:text-[#0E2368]">
+                    Việt phục · Mộng Cổ
+                  </span>
+                  <span className="tabular-nums text-[#0E2368]">02 / 03</span>
+                </figcaption>
+              </button>
             </motion.figure>
           </div>
 

@@ -117,6 +117,13 @@ export default function App() {
           <AboutSection
             profile={profile}
             onBook={() => handleNavigate('lien-he')}
+            onOpenAlbumById={(albumId) => {
+              const target = sortedAlbums.find((a) => a.id === albumId);
+              if (target) {
+                handleCursor(null);
+                setSelectedAlbum(target);
+              }
+            }}
           />
 
           <ContactBookingSection
