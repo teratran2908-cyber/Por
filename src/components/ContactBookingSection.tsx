@@ -118,7 +118,7 @@ export function ContactBookingSection({
               <RegistrationMark className="h-3.5 w-3.5" />
               <span>Liên hệ &amp; Booking</span>
             </div>
-            <h2 className="font-display mt-3 text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.98] font-medium">
+            <h2 className="font-display mt-3 text-[clamp(2.3rem,5vw,4.3rem)] leading-[1.12] font-medium">
               <span className="text-[#F2EDE4]">Cùng kiến tạo </span>
               <span className="text-chrome font-normal italic">dấu ấn mới</span>
             </h2>

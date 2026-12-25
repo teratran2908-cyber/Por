@@ -109,7 +109,7 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
             transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 lg:pl-6"
           >
-            <h2 className="font-display text-[clamp(2.8rem,5.4vw,4.8rem)] leading-[0.96] font-medium text-[#121012]">
+            <h2 className="font-display text-[clamp(2.6rem,5.2vw,4.6rem)] leading-[1.12] font-medium text-[#121012]">
               {profile.stageName}
               <span className="font-editorial mt-2 block text-2xl font-normal italic text-[#0E2368] sm:text-3xl">
                 {profile.fullName} · {profile.location}

@@ -84,7 +84,7 @@ function AlbumCaptionBlock({
           <span>{album.media.length} ảnh</span>
         </div>
         <h4
-          className={`font-display font-medium italic leading-[1.08] transition-opacity group-hover:opacity-80 ${titleSizeClass}`}
+          className={`font-display font-medium italic leading-[1.22] transition-opacity group-hover:opacity-80 ${titleSizeClass}`}
           style={{ color: headingColor }}
         >
           {album.title}
@@ -212,12 +212,12 @@ function ChapterHeaderBanner({
       <div className="lg:col-span-7">
         <div className="flex flex-wrap items-center gap-4">
           <span
-            className="font-display text-6xl font-normal italic leading-none tabular-nums sm:text-7xl lg:text-8xl"
+            className="font-display text-6xl font-normal italic leading-[1.08] tabular-nums sm:text-7xl lg:text-8xl"
             style={{ color: meta.accentColor }}
           >
             {meta.chapterNumber}
           </span>
-          <div className="h-10 w-px" style={{ backgroundColor: borderColor }} />
+          <div className="hidden h-10 w-px sm:block" style={{ backgroundColor: borderColor }} />
           <div>
             <p
               className="text-[11px] tracking-[0.22em]"
@@ -239,7 +239,7 @@ function ChapterHeaderBanner({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display mt-6 text-[clamp(2.2rem,5vw,4.4rem)] leading-[0.98] font-medium"
+          className="font-display mt-6 text-[clamp(2.1rem,5vw,4.3rem)] leading-[1.12] font-medium"
           style={{ color: meta.textColor }}
         >
           {meta.title}
@@ -317,9 +317,9 @@ function FashionEditorialChapter({
           albumCount={albums.length}
           rightSlot={
             waterfall ? (
-              <div className="flex items-end justify-end gap-4">
-                <div className="hidden sm:block w-28 shrink-0">
-                  <PointerDrift strength={-10}>
+              <div className="flex items-end justify-end gap-5">
+                <div className="hidden w-28 shrink-0 sm:block">
+                  <PointerDrift strength={6}>
                     <div className="aspect-[3/4] overflow-hidden border border-[#C9CDD6]/28 bg-[#141722] p-1">
                       <SafeMedia
                         src={street?.media[1]?.src ?? './images/albums/01/02.jpg'}
@@ -366,7 +366,7 @@ function FashionEditorialChapter({
                   onMouseLeave={() => onCursor(null, null)}
                   className="block w-full cursor-pointer text-left"
                 >
-                  <div className="relative bg-[#07080B] px-5 py-4 shadow-[0_32px_64px_-22px_rgba(0,0,0,0.85)] sm:px-9 sm:py-5 border border-[#C9CDD6]/22">
+                  <div className="relative border border-[#C9CDD6]/22 bg-[#07080B] px-6 py-4 shadow-[0_32px_64px_-22px_rgba(0,0,0,0.85)] sm:px-9 sm:py-5">
                     <div
                       aria-hidden="true"
                       className="film-sprockets pointer-events-none absolute top-3 bottom-3 left-2 w-2.5"
@@ -412,7 +412,7 @@ function FashionEditorialChapter({
                   {getPreviewFrames(street, 2).map((src, i) => (
                     <PointerDrift
                       key={src}
-                      strength={i === 0 ? 8 : -8}
+                      strength={4}
                       className="w-full"
                     >
                       <button
@@ -461,7 +461,7 @@ function FashionEditorialChapter({
                 <EditorialRule color="rgba(201, 205, 214, 0.3)" />
                 <div className="grid grid-cols-2 gap-4">
                   {getPreviewFrames(waterfall, 2).map((src, i) => (
-                    <PointerDrift key={src} strength={i === 0 ? -7 : 9}>
+                    <PointerDrift key={src} strength={4}>
                       <button
                         type="button"
                         onClick={() => onSelect(waterfall)}
@@ -746,9 +746,9 @@ function DarkAsianEditorialChapter({
       <KatanaLightShaft className="pointer-events-none absolute inset-x-0 top-6 z-0 h-44 w-full opacity-90" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-20 right-4 z-0 hidden opacity-55 lg:block"
+        className="pointer-events-none absolute top-20 right-4 z-0 hidden opacity-38 lg:block"
       >
-        <PointerDrift strength={-14}>
+        <PointerDrift strength={-10}>
           <LunarEclipseDisc id="ch3-eclipse" className="h-72 w-72" />
         </PointerDrift>
       </div>
@@ -833,7 +833,7 @@ function DarkAsianEditorialChapter({
                 </p>
                 <div className="grid grid-cols-2 gap-3.5 pt-1">
                   {getPreviewFrames(huyenAnh, 2).map((src, i) => (
-                    <PointerDrift key={src} strength={i === 0 ? 7 : -9}>
+                    <PointerDrift key={src} strength={4}>
                       <button
                         type="button"
                         onClick={() => onSelect(huyenAnh)}
@@ -1088,7 +1088,7 @@ function DreamyPortraitChapter({
 
               <div className="mt-5 grid grid-cols-2 gap-3.5">
                 {getPreviewFrames(emXinh, 2).map((src, i) => (
-                  <PointerDrift key={src} strength={i === 0 ? -6 : 6}>
+                  <PointerDrift key={src} strength={4}>
                     <button
                       type="button"
                       onClick={() => onSelect(emXinh)}
@@ -1409,7 +1409,7 @@ export function AlbumGallery({
               <RegistrationMark className="h-3.5 w-3.5" />
               <span>Triển lãm 5 chương · {albums.length} bộ ảnh chính thức</span>
             </p>
-            <h2 className="font-display mt-3 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.98] font-medium">
+            <h2 className="font-display mt-3 text-[clamp(2.3rem,5.2vw,4.6rem)] leading-[1.12] font-medium">
               <span>Ấn phẩm &amp; </span>
               <span className="text-chrome font-normal italic">Triển lãm</span>
             </h2>

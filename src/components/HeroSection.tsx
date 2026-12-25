@@ -99,12 +99,12 @@ export function HeroSection({
               Người mẫu ảnh tự do · {profile.fullName}
             </p>
 
-            <h1 className="font-display mt-5 leading-[0.9] tracking-[-0.02em]">
+            <h1 className="font-display mt-5 leading-[1.06] tracking-[-0.02em]">
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-                className="block text-[clamp(3.6rem,7.8vw,7.2rem)] font-medium text-[#F2EDE4]"
+                className="block text-[clamp(3.5rem,7.6vw,7rem)] font-medium text-[#F2EDE4]"
               >
                 Tera
               </motion.span>
@@ -112,7 +112,7 @@ export function HeroSection({
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.78, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="text-chrome block text-[clamp(3.8rem,8.2vw,7.5rem)] font-normal italic"
+                className="text-chrome block pb-1 text-[clamp(3.7rem,8vw,7.3rem)] font-normal italic"
               >
                 Trần
               </motion.span>
@@ -201,10 +201,10 @@ export function HeroSection({
                 {current && (
                   <div className="mt-4 flex items-end justify-between gap-4 border-t border-[#F2EDE4]/16 pt-3.5 pr-3 sm:pr-4">
                     <div className="min-w-0">
-                      <p className="text-[11px] tracking-[0.18em] text-[#D4BE98] tabular-nums">
+                      <p className="truncate text-[11px] leading-relaxed tracking-[0.16em] text-[#D4BE98] tabular-nums">
                         Số {current.numberLabel} · {current.category} · {current.year}
                       </p>
-                      <p className="font-display mt-1 truncate text-2xl font-medium italic text-[#F2EDE4]">
+                      <p className="font-display mt-1 truncate pb-0.5 text-2xl leading-[1.2] font-medium italic text-[#F2EDE4]">
                         {current.title}
                       </p>
                     </div>

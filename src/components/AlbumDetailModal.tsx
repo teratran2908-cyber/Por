@@ -167,7 +167,7 @@ export function AlbumDetailModal({
                 </span>
               </div>
 
-              <h1 className="font-display mt-4 text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.96] font-medium italic">
+              <h1 className="font-display mt-4 text-[clamp(2.6rem,5.8vw,5rem)] leading-[1.14] font-medium italic">
                 {album.title}
               </h1>
 
