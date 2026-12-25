@@ -1,0 +1,6 @@
+{
+  "name": "Tera Trần — Portfolio Người Mẫu Ảnh",
+  "description": "Portfolio người mẫu ảnh tự do Tera Trần (Trần Hương Ly) tại Hà Nội. Không gian tạp chí thời trang kỹ thuật số và triển lãm nhiếp ảnh tương tác gồm 12 bộ ảnh concept.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
