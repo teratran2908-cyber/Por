@@ -24,7 +24,7 @@ export function Header({ onNavigate }: HeaderProps) {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -40,8 +40,8 @@ export function Header({ onNavigate }: HeaderProps) {
       <header
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/15 bg-[#0B0A0D]/85 text-[#F4F1EC] backdrop-blur-xl'
-            : 'border-b border-white/10 bg-[#0B0A0D]/25 text-[#F4F1EC] backdrop-blur-sm'
+            ? 'border-b border-[#A1182F]/15 bg-[#FFF8F2]/92 text-[#2A1522] shadow-sm backdrop-blur-md'
+            : 'border-b border-[#A1182F]/10 bg-[#FBF1F0]/75 text-[#2A1522] backdrop-blur-sm'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-12">
@@ -49,35 +49,35 @@ export function Header({ onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleLinkClick('trang-chu')}
-            className="font-display cursor-pointer text-2xl font-semibold italic tracking-tight text-[#F4F1EC] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+            className="font-display cursor-pointer text-2xl font-bold italic tracking-tight text-[#5C1024] whitespace-nowrap shrink-0 transition-opacity hover:opacity-75"
           >
             Tera Trần
           </button>
 
-          {/* Zone 2: 4 concise single-line nav links */}
+          {/* Zone 2: 4 clean single-line nav links */}
           <nav
             aria-label="Điều hướng chính"
-            className="hidden items-center gap-8 text-[13px] font-normal md:flex"
+            className="hidden items-center gap-8 text-[13px] font-medium md:flex"
           >
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
-                className="group relative cursor-pointer py-1 text-[#F4F1EC]/85 whitespace-nowrap shrink-0 transition-colors hover:text-white"
+                className="group relative cursor-pointer py-1 text-[#2A1522]/85 whitespace-nowrap shrink-0 transition-colors hover:text-[#A1182F]"
               >
                 {item.label}
-                <span className="absolute right-0 bottom-0 left-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#2852D6] via-[#D294A5] to-[#B81D35] transition-transform duration-200 group-hover:scale-x-100" />
+                <span className="absolute right-0 bottom-0 left-0 h-[2px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#A1182F] via-[#BFA2E8] to-[#1D3FA8] transition-transform duration-200 group-hover:scale-x-100" />
               </button>
             ))}
           </nav>
 
-          {/* Zone 3: 1 primary CTA */}
+          {/* Zone 3: 1 primary action */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleLinkClick('lien-he')}
-              className="hidden cursor-pointer border border-[#D6DAE2]/50 bg-[#8C1830] px-5 py-2 text-xs font-medium tracking-wide text-[#F4F1EC] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#1638A8] sm:inline-flex"
+              className="hidden cursor-pointer border border-[#5C1024]/25 bg-[#A1182F] px-5 py-2 text-xs font-medium tracking-wide text-[#FFF8EC] whitespace-nowrap shrink-0 shadow-sm transition-colors duration-200 hover:bg-[#1D3FA8] sm:inline-flex"
             >
               Đặt lịch
             </button>
@@ -86,52 +86,48 @@ export function Header({ onNavigate }: HeaderProps) {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center md:hidden"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#5C1024] md:hidden"
             >
               {menuOpen ? (
-                <X className="h-5 w-5" strokeWidth={1.6} />
+                <X className="h-5 w-5" strokeWidth={1.7} />
               ) : (
-                <Menu className="h-5 w-5" strokeWidth={1.6} />
+                <Menu className="h-5 w-5" strokeWidth={1.7} />
               )}
             </button>
           </div>
         </div>
 
-        {/* Live chromatic scroll progress hairline */}
+        {/* Pastel-cherry-cobalt scroll progress bar */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX: smoothProgress }}
-          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#1638A8] via-[#D294A5] to-[#B81D35]"
+          className="h-[3px] w-full origin-left bg-gradient-to-r from-[#F1A8BE] via-[#A1182F] to-[#1D3FA8]"
         />
       </header>
 
-      {/* Mobile full-screen navigation drawer */}
+      {/* Mobile full-screen scrapbook menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
             animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-            transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0B0A0D] px-6 pt-24 pb-10 text-[#F4F1EC] md:hidden"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 80% 20%, rgba(22, 56, 168, 0.4), transparent 55%), radial-gradient(circle at 15% 85%, rgba(140, 24, 48, 0.45), transparent 55%)',
-            }}
+            transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+            className="journal-dots fixed inset-0 z-40 flex flex-col justify-between bg-[#FBEAF0] px-6 pt-24 pb-10 text-[#2A1522] md:hidden"
           >
-            <nav className="flex flex-col divide-y divide-white/12">
+            <nav className="flex flex-col divide-y divide-[#A1182F]/15">
               {NAV_ITEMS.map((item, idx) => (
                 <motion.button
                   key={item.id}
                   type="button"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 + idx * 0.05, duration: 0.35 }}
+                  transition={{ delay: 0.08 + idx * 0.05 }}
                   onClick={() => handleLinkClick(item.id)}
-                  className="font-display flex cursor-pointer items-baseline justify-between py-5 text-left text-4xl font-normal italic"
+                  className="font-display flex cursor-pointer items-baseline justify-between py-5 text-left text-4xl font-semibold italic text-[#5C1024]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-sans text-xs not-italic text-[#D294A5] tabular-nums">
+                  <span className="font-script text-2xl not-italic text-[#A1182F]">
                     0{idx + 1}
                   </span>
                 </motion.button>
@@ -142,12 +138,12 @@ export function Header({ onNavigate }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => handleLinkClick('lien-he')}
-                className="w-full cursor-pointer bg-[#8C1830] px-6 py-3.5 text-sm font-medium text-[#F4F1EC]"
+                className="w-full cursor-pointer bg-[#A1182F] px-6 py-3.5 text-sm font-medium text-[#FFF8EC]"
               >
                 Đặt lịch hợp tác
               </button>
-              <p className="text-center text-xs text-white/55">
-                Hà Nội, Việt Nam · Người mẫu ảnh tự do
+              <p className="font-script text-center text-xl text-[#5C1024]/75">
+                Hà Nội · Thế giới ảnh Tera Trần
               </p>
             </div>
           </motion.div>

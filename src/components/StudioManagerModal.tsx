@@ -164,15 +164,15 @@ export function StudioManagerModal({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.25 }}
-          className="flex h-full w-full max-w-6xl flex-col overflow-hidden border border-white/15 bg-[#110F16] text-[#F4F1EC] sm:h-[90vh]"
+          className="paper-texture flex h-full w-full max-w-6xl flex-col overflow-hidden border-2 border-dashed border-[#A1182F]/35 bg-[#FFFAF2] text-[#2A1522] shadow-2xl sm:h-[90vh]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-4 border-b border-white/12 px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between gap-4 border-b border-dashed border-[#A1182F]/25 bg-[#F9DFE6]/55 px-5 py-4 sm:px-6">
             <div>
-              <h2 className="font-display text-2xl font-normal italic">
+              <h2 className="font-display text-2xl font-semibold italic text-[#5C1024]">
                 Quản lý bộ ảnh
               </h2>
-              <p className="text-xs text-[#D6DAE2]/65">
+              <p className="text-xs text-[#6A4754]">
                 Chỉnh sửa nội dung, đổi ảnh bìa, phối màu nền, sắp xếp thứ tự
                 hoặc bổ sung ảnh, GIF, WebP động và video.
               </p>
@@ -185,7 +185,7 @@ export function StudioManagerModal({
                   exportPortfolioJson(albums, profile);
                   flashNotice('Đã tải tệp JSON sao lưu');
                 }}
-                className="hidden cursor-pointer items-center gap-1.5 border border-white/20 px-3 py-1.5 text-xs font-medium hover:border-[#D294A5] sm:inline-flex"
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-[#A1182F]/30 bg-white/80 px-3 py-1.5 text-xs font-medium text-[#5C1024] hover:border-[#A1182F] hover:bg-[#F9DFE6] sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>Xuất JSON</span>
@@ -196,7 +196,7 @@ export function StudioManagerModal({
                   onResetDefaults();
                   flashNotice('Đã khôi phục 12 bộ ảnh gốc');
                 }}
-                className="hidden cursor-pointer items-center gap-1.5 border border-white/20 px-3 py-1.5 text-xs font-medium hover:border-[#EBBFCF] hover:text-[#EBBFCF] sm:inline-flex"
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-[#A1182F]/30 bg-white/80 px-3 py-1.5 text-xs font-medium text-[#5C1024] hover:border-[#A1182F] hover:bg-[#F9DFE6] sm:inline-flex"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>Khôi phục gốc</span>
@@ -205,7 +205,7 @@ export function StudioManagerModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng trình quản lý"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center hover:bg-white/10"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#5C1024] hover:bg-[#A1182F]/10"
               >
                 <X className="h-5 w-5" strokeWidth={1.6} />
               </button>
@@ -220,29 +220,29 @@ export function StudioManagerModal({
 
           {/* Split pane */}
           <div className="grid flex-1 grid-cols-1 overflow-hidden md:grid-cols-12">
-            <div className="flex flex-col border-b border-white/12 bg-[#0B0A10] md:col-span-4 md:border-r md:border-b-0">
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                <span className="text-xs font-medium text-[#D6DAE2]/65 tabular-nums">
+            <div className="flex flex-col border-b border-dashed border-[#A1182F]/20 bg-[#FBF1F0] md:col-span-4 md:border-r md:border-b-0">
+              <div className="flex items-center justify-between border-b border-dashed border-[#A1182F]/20 px-4 py-3">
+                <span className="text-xs font-medium text-[#6A4754] tabular-nums">
                   Danh sách ({albums.length})
                 </span>
                 <button
                   type="button"
                   onClick={handleCreateAlbum}
-                  className="inline-flex cursor-pointer items-center gap-1 bg-[#8C1830] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1638A8]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#A1182F] px-3 py-1.5 text-xs font-medium text-[#FFF8EC] hover:bg-[#1D3FA8]"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
                   <span>Thêm bộ ảnh</span>
                 </button>
               </div>
 
-              <div className="max-h-52 flex-1 divide-y divide-white/10 overflow-y-auto md:max-h-none">
+              <div className="max-h-52 flex-1 divide-y divide-dashed divide-[#A1182F]/15 overflow-y-auto md:max-h-none">
                 {sorted.map((item, idx) => (
                   <div
                     key={item.id}
                     className={`flex items-center justify-between gap-2 px-4 py-3 transition-colors ${
                       selected?.id === item.id
-                        ? 'bg-white/10'
-                        : 'hover:bg-white/[0.05]'
+                        ? 'bg-[#F9DFE6]'
+                        : 'hover:bg-[#F9DFE6]/45'
                     }`}
                   >
                     <button
@@ -252,14 +252,14 @@ export function StudioManagerModal({
                     >
                       <span
                         aria-hidden="true"
-                        className="h-3 w-3 shrink-0 border border-white/30"
+                        className="h-3 w-3 shrink-0 rounded-full border border-[#5C1024]/30"
                         style={{ backgroundColor: item.palette.bg }}
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-white">
+                        <p className="truncate text-sm font-medium text-[#2A1522]">
                           {item.title}
                         </p>
-                        <p className="text-[11px] text-[#D6DAE2]/60 tabular-nums">
+                        <p className="text-[11px] text-[#7A5161] tabular-nums">
                           {item.category} · {item.media.length} mục
                         </p>
                       </div>
@@ -271,7 +271,7 @@ export function StudioManagerModal({
                         disabled={idx === 0}
                         onClick={() => handleMove(item.id, -1)}
                         aria-label="Di chuyển lên"
-                        className="cursor-pointer p-1 text-white/60 hover:text-white disabled:opacity-25"
+                        className="cursor-pointer p-1 text-[#5C1024]/65 hover:text-[#A1182F] disabled:opacity-25"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </button>
@@ -280,7 +280,7 @@ export function StudioManagerModal({
                         disabled={idx === sorted.length - 1}
                         onClick={() => handleMove(item.id, 1)}
                         aria-label="Di chuyển xuống"
-                        className="cursor-pointer p-1 text-white/60 hover:text-white disabled:opacity-25"
+                        className="cursor-pointer p-1 text-[#5C1024]/65 hover:text-[#A1182F] disabled:opacity-25"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </button>
@@ -293,14 +293,14 @@ export function StudioManagerModal({
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 md:col-span-8">
               {selected ? (
                 <div className="space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                    <h3 className="font-display text-2xl font-normal italic">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#A1182F]/20 pb-4">
+                    <h3 className="font-display text-2xl font-semibold italic text-[#5C1024]">
                       {selected.title}
                     </h3>
                     <button
                       type="button"
                       onClick={() => handleDeleteAlbum(selected.id)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#EBBFCF] hover:underline"
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#A1182F] hover:underline"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                       <span>Xóa bộ ảnh này</span>
@@ -309,7 +309,7 @@ export function StudioManagerModal({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <label className="block text-xs">
-                      <span className="mb-1.5 block text-[#D6DAE2]/70">
+                      <span className="mb-1.5 block font-medium text-[#5C1024]">
                         Tên bộ ảnh
                       </span>
                       <input
@@ -318,12 +318,12 @@ export function StudioManagerModal({
                         onChange={(e) =>
                           updateAlbum(selected.id, { title: e.target.value })
                         }
-                        className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                        className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                       />
                     </label>
 
                     <label className="block text-xs">
-                      <span className="mb-1.5 block text-[#D6DAE2]/70">
+                      <span className="mb-1.5 block font-medium text-[#5C1024]">
                         Danh mục
                       </span>
                       <select
@@ -336,7 +336,7 @@ export function StudioManagerModal({
                             >,
                           })
                         }
-                        className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                        className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                       >
                         {VALID_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -347,7 +347,7 @@ export function StudioManagerModal({
                     </label>
 
                     <label className="block text-xs">
-                      <span className="mb-1.5 block text-[#D6DAE2]/70">
+                      <span className="mb-1.5 block font-medium text-[#5C1024]">
                         Bố cục triển lãm
                       </span>
                       <select
@@ -357,17 +357,17 @@ export function StudioManagerModal({
                             layout: e.target.value as AlbumLayout,
                           })
                         }
-                        className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                        className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                       >
                         <option value="magazine">Tạp chí</option>
                         <option value="fullbleed">Toàn khung</option>
-                        <option value="asymmetric">Bất đối xứng</option>
+                        <option value="asymmetric">Sổ lưu niệm</option>
                         <option value="horizontal">Cuộn ngang</option>
                       </select>
                     </label>
 
                     <label className="block text-xs">
-                      <span className="mb-1.5 block text-[#D6DAE2]/70">
+                      <span className="mb-1.5 block font-medium text-[#5C1024]">
                         Nhóm sắc thái
                       </span>
                       <select
@@ -377,7 +377,7 @@ export function StudioManagerModal({
                             theme: e.target.value as AlbumTheme,
                           })
                         }
-                        className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                        className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                       >
                         <option value="dark-cinematic">Điện ảnh tối</option>
                         <option value="crimson-editorial">Đỏ rượu kịch tính</option>
@@ -388,7 +388,7 @@ export function StudioManagerModal({
                   </div>
 
                   <label className="block text-xs">
-                    <span className="mb-1.5 block text-[#D6DAE2]/70">
+                    <span className="mb-1.5 block font-medium text-[#5C1024]">
                       Đường dẫn ảnh bìa độc lập
                     </span>
                     <input
@@ -397,12 +397,12 @@ export function StudioManagerModal({
                       onChange={(e) =>
                         updateAlbum(selected.id, { coverImage: e.target.value })
                       }
-                      className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                      className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                     />
                   </label>
 
                   <label className="block text-xs">
-                    <span className="mb-1.5 block text-[#D6DAE2]/70">
+                    <span className="mb-1.5 block font-medium text-[#5C1024]">
                       Mô tả ngắn ngoài thư viện
                     </span>
                     <input
@@ -411,12 +411,12 @@ export function StudioManagerModal({
                       onChange={(e) =>
                         updateAlbum(selected.id, { shortDesc: e.target.value })
                       }
-                      className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                      className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                     />
                   </label>
 
                   <label className="block text-xs">
-                    <span className="mb-1.5 block text-[#D6DAE2]/70">
+                    <span className="mb-1.5 block font-medium text-[#5C1024]">
                       Câu chuyện &amp; cảm hứng
                     </span>
                     <textarea
@@ -425,12 +425,12 @@ export function StudioManagerModal({
                       onChange={(e) =>
                         updateAlbum(selected.id, { story: e.target.value })
                       }
-                      className="w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-sm text-white focus:border-[#D294A5] focus:outline-none"
+                      className="w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-sm text-[#2A1522] focus:border-[#A1182F] focus:outline-none"
                     />
                   </label>
 
-                  <div className="border-t border-white/12 pt-5">
-                    <h4 className="text-xs font-medium text-white">
+                  <div className="border-t border-dashed border-[#A1182F]/20 pt-5">
+                    <h4 className="text-xs font-semibold text-[#5C1024]">
                       Thêm ảnh / GIF / WebP động / Video vào bộ ảnh
                     </h4>
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
@@ -439,7 +439,7 @@ export function StudioManagerModal({
                         onChange={(e) =>
                           setNewMediaType(e.target.value as MediaKind)
                         }
-                        className="border border-white/18 bg-[#0B0A10] px-3 py-2 text-xs text-white sm:col-span-3"
+                        className="border border-[#A1182F]/25 bg-white px-3 py-2 text-xs text-[#2A1522] sm:col-span-3"
                       >
                         <option value="image">Ảnh tĩnh</option>
                         <option value="gif">GIF động</option>
@@ -451,12 +451,12 @@ export function StudioManagerModal({
                         value={newMediaUrl}
                         onChange={(e) => setNewMediaUrl(e.target.value)}
                         placeholder="Dán đường dẫn media..."
-                        className="border border-white/18 bg-[#0B0A10] px-3 py-2 text-xs text-white placeholder:text-white/35 sm:col-span-6"
+                        className="border border-[#A1182F]/25 bg-white px-3 py-2 text-xs text-[#2A1522] placeholder:text-[#9A7482] sm:col-span-6"
                       />
                       <button
                         type="button"
                         onClick={handleAddMedia}
-                        className="cursor-pointer bg-[#8C1830] px-4 py-2 text-xs font-medium text-white hover:bg-[#1638A8] sm:col-span-3"
+                        className="cursor-pointer rounded-full bg-[#A1182F] px-4 py-2 text-xs font-medium text-[#FFF8EC] hover:bg-[#1D3FA8] sm:col-span-3"
                       >
                         Thêm mục
                       </button>
@@ -466,7 +466,7 @@ export function StudioManagerModal({
                       value={newMediaCaption}
                       onChange={(e) => setNewMediaCaption(e.target.value)}
                       placeholder="Chú thích ảnh (tùy chọn)..."
-                      className="mt-2.5 w-full border border-white/18 bg-[#0B0A10] px-3 py-2 text-xs text-white placeholder:text-white/35"
+                      className="mt-2.5 w-full border border-[#A1182F]/25 bg-white px-3 py-2 text-xs text-[#2A1522] placeholder:text-[#9A7482]"
                     />
 
                     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BlossomFlower, SparkleCluster } from './ScrapbookOrnaments';
 
 export function IntroCurtain() {
   const [visible, setVisible] = useState(() => {
@@ -9,7 +10,7 @@ export function IntroCurtain() {
 
   useEffect(() => {
     if (!visible) return;
-    const timer = window.setTimeout(() => setVisible(false), 1150);
+    const timer = window.setTimeout(() => setVisible(false), 1200);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
@@ -21,30 +22,33 @@ export function IntroCurtain() {
           initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[140] flex flex-col items-center justify-center bg-[#0B0A0D] text-[#F4F1EC]"
+          className="paper-texture fixed inset-0 z-[140] flex flex-col items-center justify-center bg-[#FBEAF0] text-[#5C1024]"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 25% 30%, rgba(22, 56, 168, 0.42), transparent 55%), radial-gradient(circle at 75% 70%, rgba(140, 24, 48, 0.42), transparent 55%)',
+              'radial-gradient(circle at 22% 28%, rgba(232, 220, 248, 0.9), transparent 55%), radial-gradient(circle at 80% 72%, rgba(250, 235, 192, 0.85), transparent 55%)',
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, y: -22 }}
+            transition={{ duration: 0.55 }}
+            className="relative flex flex-col items-center px-8 text-center"
           >
-            <p className="text-[11px] tracking-[0.28em] text-[#D6DAE2]/75">
-              Hồ sơ nghệ thuật · Hà Nội
+            <BlossomFlower
+              className="mb-3 h-12 w-12 animate-spin-slow"
+              petalColor="#EA9BB5"
+              centerColor="#E7BA68"
+            />
+            <p className="font-script text-2xl text-[#A1182F] sm:text-3xl">
+              Mở cuốn sổ lưu niệm của
             </p>
-            <p className="font-display text-chrome mt-2 text-5xl font-semibold italic sm:text-7xl">
+            <p className="font-display mt-1 text-5xl font-bold italic text-[#5C1024] sm:text-7xl">
               Tera Trần
             </p>
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-5 h-px w-40 origin-left bg-gradient-to-r from-[#2852D6] via-[#D6DAE2] to-[#B81D35]"
+            <SparkleCluster
+              color="#D4A13F"
+              className="absolute -top-2 -right-6 h-10 w-10"
             />
           </motion.div>
         </motion.div>
