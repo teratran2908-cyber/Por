@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BlossomFlower, SparkleCluster } from './ScrapbookOrnaments';
+import { ChromeRing } from './EditorialMotifs';
 
 export function IntroCurtain() {
   const [visible, setVisible] = useState(() => {
@@ -10,7 +10,7 @@ export function IntroCurtain() {
 
   useEffect(() => {
     if (!visible) return;
-    const timer = window.setTimeout(() => setVisible(false), 1200);
+    const timer = window.setTimeout(() => setVisible(false), 1100);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
@@ -21,34 +21,31 @@ export function IntroCurtain() {
           aria-hidden="true"
           initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-          className="paper-texture fixed inset-0 z-[140] flex flex-col items-center justify-center bg-[#FBEAF0] text-[#5C1024]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 22% 28%, rgba(232, 220, 248, 0.9), transparent 55%), radial-gradient(circle at 80% 72%, rgba(250, 235, 192, 0.85), transparent 55%)',
-          }}
+          transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
+          className="film-grain fixed inset-0 z-[140] flex flex-col items-center justify-center bg-[#070709] text-[#F2EDE4]"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, y: -22 }}
-            transition={{ duration: 0.55 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex flex-col items-center px-8 text-center"
           >
-            <BlossomFlower
-              className="mb-3 h-12 w-12 animate-spin-slow"
-              petalColor="#EA9BB5"
-              centerColor="#E7BA68"
+            <ChromeRing
+              id="intro-chrome-ring"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 opacity-40"
             />
-            <p className="font-script text-2xl text-[#A1182F] sm:text-3xl">
-              Mở cuốn sổ lưu niệm của
+            <p className="relative text-[11px] tracking-[0.28em] text-[#D4BE98]">
+              Ấn phẩm thời trang · Hà Nội
             </p>
-            <p className="font-display mt-1 text-5xl font-bold italic text-[#5C1024] sm:text-7xl">
+            <p className="font-display relative mt-3 text-5xl font-medium italic tracking-tight text-chrome sm:text-7xl">
               Tera Trần
             </p>
-            <SparkleCluster
-              color="#D4A13F"
-              className="absolute -top-2 -right-6 h-10 w-10"
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="relative mt-5 h-px w-28 origin-center bg-[#D4BE98]/65"
             />
           </motion.div>
         </motion.div>

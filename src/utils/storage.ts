@@ -1,8 +1,8 @@
 import type { Album, BookingInquiry, ModelProfile } from '../types/portfolio';
 import { INITIAL_ALBUMS, INITIAL_PROFILE } from '../data/portfolioData';
 
-const ALBUMS_KEY = 'tera_tran_albums_v3';
-const PROFILE_KEY = 'tera_tran_profile_v3';
+const ALBUMS_KEY = 'tera_tran_albums_v4';
+const PROFILE_KEY = 'tera_tran_profile_v4';
 const INQUIRIES_KEY = 'tera_tran_inquiries_v1';
 
 export function loadAlbums(): Album[] {

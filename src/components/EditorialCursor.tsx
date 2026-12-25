@@ -10,8 +10,8 @@ export function EditorialCursor({ label, color }: EditorialCursorProps) {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
 
-  const springX = useSpring(-120, { stiffness: 360, damping: 30, mass: 0.4 });
-  const springY = useSpring(-120, { stiffness: 360, damping: 30, mass: 0.4 });
+  const springX = useSpring(-120, { stiffness: 360, damping: 32, mass: 0.4 });
+  const springY = useSpring(-120, { stiffness: 360, damping: 32, mass: 0.4 });
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -41,7 +41,7 @@ export function EditorialCursor({ label, color }: EditorialCursorProps) {
   if (!enabled) return null;
 
   const isExpanded = Boolean(label);
-  const bgColor = color ?? '#A1182F';
+  const borderColor = color ?? '#D4BE98';
 
   return (
     <motion.div
@@ -49,26 +49,29 @@ export function EditorialCursor({ label, color }: EditorialCursorProps) {
       className="pointer-events-none fixed top-0 left-0 z-[130] hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full lg:flex"
       style={{ x: springX, y: springY }}
       animate={{
-        width: isExpanded ? 94 : 20,
-        height: isExpanded ? 94 : 20,
+        width: isExpanded ? 92 : 18,
+        height: isExpanded ? 92 : 18,
         opacity: visible ? 1 : 0,
-        backgroundColor: isExpanded ? bgColor : 'rgba(249, 223, 230, 0.45)',
+        backgroundColor: isExpanded
+          ? 'rgba(7, 7, 9, 0.78)'
+          : 'rgba(242, 237, 228, 0.06)',
         border: isExpanded
-          ? '1.5px dashed rgba(255, 250, 242, 0.85)'
-          : '1.5px solid #A1182F',
+          ? `1px solid ${borderColor}`
+          : '1px solid rgba(212, 190, 152, 0.7)',
+        backdropFilter: isExpanded ? 'blur(8px)' : 'none',
       }}
-      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
       {isExpanded ? (
         <motion.span
-          initial={{ opacity: 0, scale: 0.78 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="font-script text-lg font-semibold text-white"
+          className="text-[11px] font-medium tracking-[0.1em] text-[#F2EDE4]"
         >
           {label}
         </motion.span>
       ) : (
-        <span className="text-[10px] text-[#A1182F]">✦</span>
+        <span className="h-1 w-1 rounded-full bg-[#D4BE98]" />
       )}
     </motion.div>
   );

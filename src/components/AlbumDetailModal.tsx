@@ -13,16 +13,11 @@ import {
 import type { Album, AlbumLayout } from '../types/portfolio';
 import { SafeMedia } from './SafeMedia';
 import {
-  BlossomFlower,
-  ButterflyMotif,
-  CircularStampText,
-  HandDrawnSwirl,
-  PearlCorner,
-  RibbonBow,
-  SparkleCluster,
-  WashiTape,
-  WaxSeal,
-} from './ScrapbookOrnaments';
+  CircularEditionSeal,
+  EditorialCornerBrackets,
+  EditorialRule,
+  RegistrationMark,
+} from './EditorialMotifs';
 
 interface AlbumDetailModalProps {
   album: Album | null;
@@ -33,24 +28,6 @@ interface AlbumDetailModalProps {
   onCursorLabel: (label: string | null, color?: string | null) => void;
 }
 
-type ConceptMotif = 'viet-phuc' | 'christmas' | 'kimono' | 'street' | 'fairy';
-
-function getConceptMotif(id: string): ConceptMotif {
-  if (id === 'mong-co' || id === 'ngay-xuan' || id === 'dau-xua-pho-hoi') {
-    return 'viet-phuc';
-  }
-  if (id === 'giang-sinh-do' || id === 'tho-noel') {
-    return 'christmas';
-  }
-  if (id === 'huyen-anh') {
-    return 'kimono';
-  }
-  if (id === 'anh-den-sau-pho') {
-    return 'street';
-  }
-  return 'fairy';
-}
-
 const LAYOUT_OPTIONS: Array<{
   id: AlbumLayout;
   label: string;
@@ -58,100 +35,9 @@ const LAYOUT_OPTIONS: Array<{
 }> = [
   { id: 'magazine', label: 'Tạp chí', icon: Columns2 },
   { id: 'fullbleed', label: 'Toàn khung', icon: Rows3 },
-  { id: 'asymmetric', label: 'Sổ lưu niệm', icon: LayoutGrid },
+  { id: 'asymmetric', label: 'Bất đối xứng', icon: LayoutGrid },
   { id: 'horizontal', label: 'Cuộn ngang', icon: GalleryHorizontal },
 ];
-
-function renderHeroOrnaments(motif: ConceptMotif, accent: string, id: string) {
-  if (motif === 'viet-phuc') {
-    return (
-      <>
-        <CircularStampText
-          id={`modal-stamp-${id}`}
-          text="DI SẢN • VIỆT PHỤC • TERA TRẦN • "
-          color={accent}
-          className="absolute -top-8 -right-6 z-20 h-28 w-28 opacity-90 sm:h-32 sm:w-32"
-        />
-        <BlossomFlower
-          petalColor="#F4B6C7"
-          centerColor="#FAEBC0"
-          className="animate-float-gentle absolute -bottom-7 -left-6 z-20 h-16 w-16"
-        />
-      </>
-    );
-  }
-  if (motif === 'christmas') {
-    return (
-      <>
-        <RibbonBow
-          color="#C62849"
-          accent="#FAEBC0"
-          className="absolute -top-10 left-1/2 z-20 h-20 w-28 -translate-x-1/2 drop-shadow-md"
-        />
-        <SparkleCluster
-          color="#FAEBC0"
-          className="absolute -top-6 -right-5 z-20 h-14 w-14"
-        />
-        <WaxSeal
-          label="TT"
-          color="#FAEBC0"
-          textColor="#8A152C"
-          className="absolute -bottom-6 -right-4 z-20 h-16 w-16"
-        />
-      </>
-    );
-  }
-  if (motif === 'kimono') {
-    return (
-      <>
-        <BlossomFlower
-          petalColor="#F4B6C7"
-          centerColor="#FAEBC0"
-          className="animate-float-gentle absolute -top-8 -left-6 z-20 h-20 w-20"
-        />
-        <CircularStampText
-          id={`modal-kimono-${id}`}
-          text="HUYỀN ẢNH • KIMONO • NGHỆ THUẬT • "
-          color="#FAEBC0"
-          className="absolute -right-7 -top-8 z-20 hidden h-28 w-28 sm:block"
-        />
-        <PearlCorner className="absolute -right-2 -bottom-2 z-20 h-16 w-16 rotate-90" />
-      </>
-    );
-  }
-  if (motif === 'street') {
-    return (
-      <>
-        <SparkleCluster
-          color="#FAEBC0"
-          className="absolute -top-7 -right-5 z-20 h-14 w-14"
-        />
-        <WashiTape
-          color="rgba(227, 194, 138, 0.8)"
-          pattern="dot"
-          rotate={-10}
-          className="absolute -top-3 left-8 z-20"
-        />
-      </>
-    );
-  }
-  return (
-    <>
-      <ButterflyMotif
-        primary="#DFC9FA"
-        secondary="#8C1830"
-        className="absolute -top-8 -right-5 z-20 h-16 w-16 sm:h-20 sm:w-20"
-      />
-      <WashiTape
-        color="rgba(244, 182, 199, 0.82)"
-        pattern="stripe"
-        rotate={-8}
-        className="absolute -top-3 left-1/2 z-20 -translate-x-1/2"
-      />
-      <PearlCorner className="absolute -bottom-3 -left-3 z-20 h-14 w-14 -rotate-90" />
-    </>
-  );
-}
 
 export function AlbumDetailModal({
   album,
@@ -184,7 +70,6 @@ export function AlbumDetailModal({
   if (!album) return null;
 
   const { palette } = album;
-  const motif = getConceptMotif(album.id);
   const sorted = [...allAlbums].sort((a, b) => a.order - b.order);
   const currentIdx = sorted.findIndex((a) => a.id === album.id);
   const prevAlbum = sorted[(currentIdx - 1 + sorted.length) % sorted.length];
@@ -201,148 +86,239 @@ export function AlbumDetailModal({
     horizontalStripRef.current?.scrollBy({ left: dir * 480, behavior: 'smooth' });
   };
 
-  const isStreetFilm = motif === 'street';
-  const coverFrameClass = isStreetFilm
-    ? 'relative bg-[#141016] px-7 py-4 shadow-2xl sm:px-9'
-    : motif === 'viet-phuc'
-      ? 'stamp-frame'
-      : 'lace-frame';
+  const isFullbleedOpening =
+    album.galleryStyle === 'overlap-left' || album.galleryStyle === 'poster-bold';
+  const isCenteredPedestal = album.galleryStyle === 'pedestal';
+  const isLightTheme =
+    album.id === 'giac-mo-trang' || album.id === 'ngay-em';
 
   return (
     <AnimatePresence>
       <motion.div
         key={album.id}
         ref={scrollContainerRef}
-        initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.7 }}
+        initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.72 }}
         animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
         exit={{ clipPath: 'inset(0% 0% 100% 0%)', opacity: 0 }}
         transition={{ duration: 0.56, ease: [0.76, 0, 0.24, 1] }}
-        className="dark-grain fixed inset-0 z-50 overflow-y-auto"
+        className={`${isLightTheme ? 'monograph-paper' : 'film-grain'} fixed inset-0 z-50 overflow-y-auto`}
         style={{
           backgroundColor: palette.bg,
           color: palette.text,
-          backgroundImage: `radial-gradient(ellipse 70% 50% at 85% 15%, ${palette.glow}, transparent 65%), radial-gradient(ellipse 55% 45% at 10% 85%, ${palette.glow}, transparent 68%)`,
+          backgroundImage: `radial-gradient(ellipse 68% 52% at 86% 14%, ${palette.glow}, transparent 66%), radial-gradient(ellipse 52% 48% at 10% 84%, ${palette.glow}, transparent 68%)`,
         }}
       >
-        {/* Sticky top bar */}
+        {/* Sticky razor-thin masthead */}
         <div
-          className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-dashed px-5 backdrop-blur-xl sm:px-8 lg:px-14"
+          className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b px-5 backdrop-blur-xl sm:px-8 lg:px-14"
           style={{
             borderColor: palette.border,
-            backgroundColor: `${palette.bg}e6`,
+            backgroundColor: `${palette.bg}e0`,
           }}
         >
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-70"
+            className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.06em] whitespace-nowrap shrink-0 transition-opacity hover:opacity-70"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.7} />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
             <span>Quay lại bộ ảnh</span>
           </button>
 
-          <span className="font-script hidden truncate text-2xl sm:inline">
-            Chương {album.numberLabel} · {album.title}
+          <span className="font-display hidden truncate text-lg italic sm:inline">
+            {album.numberLabel}. {album.title}
           </span>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng triển lãm"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-current/25 transition-opacity hover:opacity-70"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center transition-opacity hover:opacity-70"
           >
-            <X className="h-5 w-5" strokeWidth={1.7} />
+            <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
 
-        <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-24 sm:px-8 lg:px-14 lg:pt-16">
-          {/* Scrapbook Editorial Opening Spread */}
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <p className="font-script text-2xl sm:text-3xl" style={{ color: palette.accent }}>
-                Chương {album.numberLabel} · {album.categoryDetail}
+        {/* BESPOKE STATEMENT OPENING PER ALBUM */}
+        {isFullbleedOpening && (
+          <div className="relative h-[76svh] min-h-[500px] w-full overflow-hidden">
+            <SafeMedia
+              src={album.coverImage}
+              alt={album.title}
+              objectPosition={album.coverPosition ?? '50% 18%'}
+              loading="eager"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background: isLightTheme
+                  ? `linear-gradient(180deg, rgba(0,0,0,0.08) 0%, transparent 45%, ${palette.bg} 100%)`
+                  : `linear-gradient(180deg, rgba(7,7,9,0.28) 0%, transparent 40%, ${palette.bg} 100%)`,
+              }}
+            />
+            <div className="absolute right-0 bottom-0 left-0 mx-auto max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-14">
+              <div className="flex items-center gap-3 text-[11px] tracking-[0.24em]" style={{ color: palette.muted }}>
+                <RegistrationMark color={palette.accent} className="h-3.5 w-3.5" />
+                <span>Chương {album.numberLabel} · {album.categoryDetail} · {album.year}</span>
+              </div>
+              <motion.h1
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.14, duration: 0.72 }}
+                className="font-display mt-3 text-[clamp(3.2rem,8.5vw,7rem)] leading-[0.9] font-medium italic"
+              >
+                {album.title}
+              </motion.h1>
+            </div>
+          </div>
+        )}
+
+        <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-24 sm:px-8 lg:px-14">
+          {isCenteredPedestal ? (
+            <div className="mx-auto max-w-4xl text-center">
+              <p
+                className="text-[11px] tracking-[0.26em]"
+                style={{ color: palette.muted }}
+              >
+                Chương {album.numberLabel} · {album.categoryDetail} · {album.year}
               </p>
-              <h1 className="font-display mt-1 text-[clamp(3rem,6.8vw,5.6rem)] leading-[0.94] font-semibold italic">
+              <h1 className="font-display mt-3 text-[clamp(3rem,7vw,5.8rem)] leading-[0.94] font-medium italic">
                 {album.title}
               </h1>
-              <HandDrawnSwirl color={palette.accent} className="mt-3 h-6 w-48" />
-
+              <EditorialRule color={palette.border} className="mx-auto my-8 max-w-xs" />
+              <div className="relative mx-auto max-w-3xl">
+                <EditorialCornerBrackets color={palette.accent} />
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  <SafeMedia
+                    src={album.coverImage}
+                    alt={album.title}
+                    objectPosition={album.coverPosition ?? '50% 22%'}
+                    loading="eager"
+                  />
+                </div>
+              </div>
               <p
-                className="mt-6 text-[15px] leading-[1.82] sm:text-base"
-                style={{ opacity: 0.92 }}
+                className="mx-auto mt-10 max-w-2xl text-[15px] leading-[1.82]"
+                style={{ opacity: 0.9 }}
               >
                 {album.story}
               </p>
-
-              <p className="mt-5 text-xs leading-relaxed" style={{ color: palette.muted }}>
-                <span style={{ color: palette.text }} className="font-semibold">
-                  Ý tưởng &amp; Concept:{' '}
-                </span>
+              <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed" style={{ color: palette.muted }}>
+                <span className="font-medium" style={{ color: palette.text }}>Concept: </span>
                 {album.concept}
               </p>
-
-              {album.outcome && (
-                <div
-                  className="mt-5 border-l-2 border-dashed pl-4 text-xs leading-relaxed"
-                  style={{ borderColor: palette.accent, color: palette.text }}
-                >
-                  <span className="font-semibold" style={{ color: palette.accent }}>
-                    Dấu ấn bộ ảnh:{' '}
+            </div>
+          ) : isFullbleedOpening ? (
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="text-[15px] leading-[1.85] sm:text-base" style={{ opacity: 0.9 }}>
+                  {album.story}
+                </p>
+                <p className="mt-5 text-xs leading-relaxed" style={{ color: palette.muted }}>
+                  <span style={{ color: palette.text }} className="font-medium">
+                    Ý tưởng &amp; Concept:{' '}
                   </span>
-                  <span style={{ opacity: 0.9 }}>{album.outcome}</span>
-                </div>
-              )}
-
-              {/* Credits ledger */}
-              <dl
-                className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-dashed pt-5 text-xs"
+                  {album.concept}
+                </p>
+                {album.outcome && (
+                  <p
+                    className="mt-4 border-t pt-4 text-xs leading-relaxed"
+                    style={{ borderColor: palette.border, color: palette.muted }}
+                  >
+                    <span style={{ color: palette.accent }} className="font-medium">
+                      Kết quả bộ ảnh:{' '}
+                    </span>
+                    {album.outcome}
+                  </p>
+                )}
+              </div>
+              <div
+                className="border-t pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10"
                 style={{ borderColor: palette.border }}
               >
-                <div>
-                  <dt style={{ color: palette.muted }}>Địa điểm</dt>
-                  <dd className="mt-0.5 font-medium">{album.credits.location}</dd>
-                </div>
-                <div>
-                  <dt style={{ color: palette.muted }}>Thời gian</dt>
-                  <dd className="mt-0.5 font-medium tabular-nums">{album.year}</dd>
-                </div>
-                <div>
-                  <dt style={{ color: palette.muted }}>Nhiếp ảnh gia</dt>
-                  <dd className="mt-0.5 font-medium">{album.credits.photographer}</dd>
-                </div>
-                <div>
-                  <dt style={{ color: palette.muted }}>Stylist</dt>
-                  <dd className="mt-0.5 font-medium">{album.credits.stylist}</dd>
-                </div>
-                <div className="col-span-2">
-                  <dt style={{ color: palette.muted }}>Trang điểm</dt>
-                  <dd className="mt-0.5 font-medium">{album.credits.makeup}</dd>
-                </div>
-              </dl>
+                <dl className="divide-y text-xs" style={{ borderColor: palette.border }}>
+                  {[
+                    { label: 'Địa điểm thực hiện', value: album.credits.location },
+                    { label: 'Thời gian', value: album.year },
+                    { label: 'Nhiếp ảnh gia', value: album.credits.photographer },
+                    { label: 'Stylist', value: album.credits.stylist },
+                    { label: 'Trang điểm', value: album.credits.makeup },
+                  ].map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-baseline justify-between gap-4 border-b py-3"
+                      style={{ borderColor: palette.border }}
+                    >
+                      <dt style={{ color: palette.muted }}>{row.label}</dt>
+                      <dd className="text-right font-medium tabular-nums">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
-
-            <div className="relative mx-auto w-full max-w-lg lg:col-span-6 lg:max-w-none">
-              <motion.div
-                initial={{ opacity: 0, rotate: -3, y: 20 }}
-                animate={{ opacity: 1, rotate: isStreetFilm ? -1.5 : 1.5, y: 0 }}
-                transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-                className="relative"
-              >
-                {renderHeroOrnaments(motif, palette.accent, album.id)}
-                <div className={coverFrameClass}>
-                  {isStreetFilm && (
-                    <>
-                      <div
-                        aria-hidden="true"
-                        className="film-sprockets pointer-events-none absolute top-3 bottom-3 left-2 w-3"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="film-sprockets pointer-events-none absolute top-3 right-2 bottom-3 w-3"
-                      />
-                    </>
-                  )}
-                  <div className="aspect-[3/4] max-h-[74vh] w-full overflow-hidden">
+          ) : (
+            /* Asymmetric Split Editorial Opening */
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-6">
+                <p className="text-[11px] tracking-[0.22em]" style={{ color: palette.muted }}>
+                  Chương {album.numberLabel} · {album.category} · {album.year}
+                </p>
+                <h1 className="font-display mt-3 text-[clamp(3rem,6.8vw,5.8rem)] leading-[0.94] font-medium italic">
+                  {album.title}
+                </h1>
+                <EditorialRule color={palette.border} className="my-6 max-w-[200px]" />
+                <p className="text-[15px] leading-[1.82]" style={{ opacity: 0.9 }}>
+                  {album.story}
+                </p>
+                <p className="mt-5 text-xs leading-relaxed" style={{ color: palette.muted }}>
+                  <span style={{ color: palette.text }} className="font-medium">
+                    Concept:{' '}
+                  </span>
+                  {album.concept}
+                </p>
+                {album.outcome && (
+                  <p
+                    className="mt-4 border-t pt-4 text-xs leading-relaxed"
+                    style={{ borderColor: palette.border, color: palette.muted }}
+                  >
+                    <span style={{ color: palette.accent }} className="font-medium">
+                      Kết quả bộ ảnh:{' '}
+                    </span>
+                    {album.outcome}
+                  </p>
+                )}
+                <dl
+                  className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-5 text-xs"
+                  style={{ borderColor: palette.border }}
+                >
+                  <div>
+                    <dt style={{ color: palette.muted }}>Địa điểm</dt>
+                    <dd className="mt-0.5 font-medium">{album.credits.location}</dd>
+                  </div>
+                  <div>
+                    <dt style={{ color: palette.muted }}>Nhiếp ảnh gia</dt>
+                    <dd className="mt-0.5 font-medium">{album.credits.photographer}</dd>
+                  </div>
+                  <div>
+                    <dt style={{ color: palette.muted }}>Stylist</dt>
+                    <dd className="mt-0.5 font-medium">{album.credits.stylist}</dd>
+                  </div>
+                  <div>
+                    <dt style={{ color: palette.muted }}>Trang điểm</dt>
+                    <dd className="mt-0.5 font-medium">{album.credits.makeup}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="relative lg:col-span-6">
+                <CircularEditionSeal
+                  id={`modal-seal-${album.id}`}
+                  text={`TERA TRẦN · NO.${album.numberLabel} · ${album.year} · `}
+                  color={palette.accent}
+                  className="absolute -top-10 -right-6 z-20 hidden h-28 w-28 opacity-75 sm:block"
+                />
+                <div className="relative">
+                  <EditorialCornerBrackets color={palette.accent} />
+                  <div className="aspect-[3/4] max-h-[78vh] w-full overflow-hidden">
                     <SafeMedia
                       src={album.coverImage}
                       alt={album.title}
@@ -350,26 +326,20 @@ export function AlbumDetailModal({
                       loading="eager"
                     />
                   </div>
-                  {isStreetFilm && (
-                    <div className="mt-2.5 flex justify-between text-[10px] tracking-[0.2em] text-[#FAEBC0]/80 tabular-nums">
-                      <span>FILM 35MM · {album.numberLabel}</span>
-                      <span>{album.year}</span>
-                    </div>
-                  )}
                 </div>
-              </motion.div>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Layout switcher toolbar */}
           <div
-            className="mt-16 flex flex-wrap items-center justify-between gap-4 border-y border-dashed py-4"
+            className="mt-16 flex flex-wrap items-center justify-between gap-4 border-y py-4"
             style={{ borderColor: palette.border }}
           >
             <p className="text-xs tabular-nums" style={{ color: palette.muted }}>
               {album.media.length} tác phẩm gốc · Nhấn từng khung hình để phóng to
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {LAYOUT_OPTIONS.map((opt) => {
                 const Icon = opt.icon;
                 const active = activeLayout === opt.id;
@@ -388,7 +358,7 @@ export function AlbumDetailModal({
                         : { borderColor: palette.border, color: palette.text }
                     }
                     className={`inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-opacity ${
-                      active ? 'opacity-100 shadow-sm' : 'opacity-75 hover:opacity-100'
+                      active ? 'opacity-100' : 'opacity-70 hover:opacity-100'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -400,7 +370,7 @@ export function AlbumDetailModal({
           </div>
 
           {/* Media gallery layouts */}
-          <div className="mt-14">
+          <div className="mt-12">
             {activeLayout === 'horizontal' && (
               <div>
                 <div className="mb-4 flex justify-end gap-2">
@@ -408,7 +378,7 @@ export function AlbumDetailModal({
                     type="button"
                     onClick={() => scrollStrip(-1)}
                     aria-label="Cuộn sang trái"
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border hover:opacity-75"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border hover:opacity-75"
                     style={{ borderColor: palette.border }}
                   >
                     <ArrowLeft className="h-4 w-4" />
@@ -417,7 +387,7 @@ export function AlbumDetailModal({
                     type="button"
                     onClick={() => scrollStrip(1)}
                     aria-label="Cuộn sang phải"
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border hover:opacity-75"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border hover:opacity-75"
                     style={{ borderColor: palette.border }}
                   >
                     <ArrowRight className="h-4 w-4" />
@@ -426,54 +396,40 @@ export function AlbumDetailModal({
                 <div
                   ref={horizontalStripRef}
                   onWheel={handleHorizontalWheel}
-                  className="no-scrollbar flex snap-x snap-mandatory gap-8 overflow-x-auto pt-4 pb-8"
+                  className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6"
                 >
                   {album.media.map((item, idx) => (
                     <figure
                       key={item.id}
-                      className={`group relative w-[84vw] shrink-0 snap-center sm:w-[54vw] lg:w-[38vw] ${
-                        idx % 2 === 0 ? '-rotate-1' : 'rotate-1'
-                      } transition-transform duration-300 hover:rotate-0`}
+                      className="group w-[84vw] shrink-0 snap-center sm:w-[58vw] lg:w-[42vw]"
                     >
-                      <WashiTape
-                        color={idx % 2 === 0 ? 'rgba(244,182,199,0.82)' : 'rgba(227,194,138,0.8)'}
-                        pattern="stripe"
-                        rotate={idx % 2 === 0 ? -8 : 8}
-                        className="absolute -top-3 left-1/2 z-20 -translate-x-1/2"
-                      />
                       <button
                         type="button"
                         onClick={() => onOpenLightbox(album, idx)}
                         onMouseEnter={() => onCursorLabel('Phóng to', palette.accent)}
                         onMouseLeave={() => onCursorLabel(null, null)}
-                        className="relative block w-full cursor-pointer bg-[#FFFAF2] p-3 pb-10 text-left polaroid-shadow sm:p-4 sm:pb-12"
+                        className={`relative block w-full cursor-pointer overflow-hidden ${
+                          isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4]'
+                        }`}
                       >
-                        <div
-                          className={`overflow-hidden ${
-                            isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4]'
-                          }`}
-                        >
-                          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
-                            <SafeMedia
-                              src={item.src}
-                              alt={item.caption ?? `${album.title} - ${idx + 1}`}
-                              type={item.type}
-                              poster={item.poster}
-                            />
-                          </div>
+                        <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
+                          <SafeMedia
+                            src={item.src}
+                            alt={item.caption ?? `${album.title} - ${idx + 1}`}
+                            type={item.type}
+                            poster={item.poster}
+                          />
                         </div>
-                        <span className="absolute right-6 bottom-14 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                        <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center bg-black/55 text-white opacity-0 transition-opacity group-hover:opacity-100">
                           <Maximize2 className="h-4 w-4" strokeWidth={1.6} />
                         </span>
-                        <div className="mt-2.5 flex items-baseline justify-between gap-3">
-                          <span className="font-script truncate text-xl text-[#5C1024]">
-                            {item.caption ?? `Khung hình ${idx + 1}`}
-                          </span>
-                          <span className="shrink-0 text-[11px] text-[#8A6170] tabular-nums">
-                            {String(idx + 1).padStart(2, '0')} / {String(album.media.length).padStart(2, '0')}
-                          </span>
-                        </div>
                       </button>
+                      <figcaption className="mt-3 flex justify-between gap-4 text-xs" style={{ color: palette.muted }}>
+                        <span>{item.caption ?? `Khung hình ${idx + 1}`}</span>
+                        <span className="tabular-nums">
+                          {String(idx + 1).padStart(2, '0')} / {String(album.media.length).padStart(2, '0')}
+                        </span>
+                      </figcaption>
                     </figure>
                   ))}
                 </div>
@@ -485,11 +441,11 @@ export function AlbumDetailModal({
                 {album.media.map((item, idx) => (
                   <motion.figure
                     key={item.id}
-                    initial={{ opacity: 0, y: 32 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-80px' }}
                     transition={{ duration: 0.72 }}
-                    className="group relative mx-auto max-w-4xl"
+                    className="group mx-auto max-w-5xl"
                   >
                     <button
                       type="button"
@@ -497,34 +453,20 @@ export function AlbumDetailModal({
                       onMouseEnter={() => onCursorLabel('Phóng to', palette.accent)}
                       onMouseLeave={() => onCursorLabel(null, null)}
                       className={`relative block w-full cursor-pointer overflow-hidden ${
-                        isStreetFilm ? 'bg-[#141016] px-8 py-4 shadow-2xl' : 'lace-frame'
+                        isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4] max-h-[84vh]'
                       }`}
                     >
-                      {isStreetFilm && (
-                        <>
-                          <div aria-hidden="true" className="film-sprockets pointer-events-none absolute top-3 bottom-3 left-2 w-3" />
-                          <div aria-hidden="true" className="film-sprockets pointer-events-none absolute top-3 right-2 bottom-3 w-3" />
-                        </>
-                      )}
-                      <div
-                        className={`overflow-hidden ${
-                          isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4] max-h-[82vh]'
-                        }`}
-                      >
-                        <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.02]">
-                          <SafeMedia
-                            src={item.src}
-                            alt={item.caption ?? `${album.title} - ${idx + 1}`}
-                            type={item.type}
-                            poster={item.poster}
-                          />
-                        </div>
+                      <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.02]">
+                        <SafeMedia
+                          src={item.src}
+                          alt={item.caption ?? `${album.title} - ${idx + 1}`}
+                          type={item.type}
+                          poster={item.poster}
+                        />
                       </div>
                     </button>
                     <figcaption className="mt-3 flex justify-between gap-4 text-xs" style={{ color: palette.muted }}>
-                      <span className="font-script text-xl" style={{ color: palette.text }}>
-                        {item.caption ?? `Khung hình ${idx + 1}`}
-                      </span>
+                      <span>{item.caption ?? `Khung hình ${idx + 1}`}</span>
                       <span className="tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
                     </figcaption>
                   </motion.figure>
@@ -533,7 +475,7 @@ export function AlbumDetailModal({
             )}
 
             {activeLayout === 'magazine' && (
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
                 {album.media.map((item, idx) => {
                   const land = isLandscape(item.width, item.height);
                   const span =
@@ -545,33 +487,27 @@ export function AlbumDetailModal({
                           ? 'md:col-span-12'
                           : 'md:col-span-6';
                   return (
-                    <figure key={item.id} className={`group relative ${span}`}>
+                    <figure key={item.id} className={`group ${span}`}>
                       <button
                         type="button"
                         onClick={() => onOpenLightbox(album, idx)}
                         onMouseEnter={() => onCursorLabel('Phóng to', palette.accent)}
                         onMouseLeave={() => onCursorLabel(null, null)}
-                        className="relative block w-full cursor-pointer overflow-hidden bg-[#FFF8EC]/12 p-2.5 shadow-xl"
+                        className={`relative block w-full cursor-pointer overflow-hidden ${
+                          land ? 'aspect-[3/2]' : 'aspect-[3/4]'
+                        }`}
                       >
-                        <div
-                          className={`overflow-hidden ${
-                            land ? 'aspect-[3/2]' : 'aspect-[3/4]'
-                          }`}
-                        >
-                          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
-                            <SafeMedia
-                              src={item.src}
-                              alt={item.caption ?? `${album.title} - ${idx + 1}`}
-                              type={item.type}
-                              poster={item.poster}
-                            />
-                          </div>
+                        <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
+                          <SafeMedia
+                            src={item.src}
+                            alt={item.caption ?? `${album.title} - ${idx + 1}`}
+                            type={item.type}
+                            poster={item.poster}
+                          />
                         </div>
                       </button>
-                      <figcaption className="mt-3 flex items-baseline justify-between gap-4 text-xs" style={{ color: palette.muted }}>
-                        <span className="font-script text-xl" style={{ color: palette.text }}>
-                          {item.caption ?? `Khung hình ${idx + 1}`}
-                        </span>
+                      <figcaption className="mt-3 flex justify-between gap-4 text-xs" style={{ color: palette.muted }}>
+                        <span>{item.caption ?? `Khung hình ${idx + 1}`}</span>
                         <span className="tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
                       </figcaption>
                     </figure>
@@ -580,79 +516,39 @@ export function AlbumDetailModal({
               </div>
             )}
 
-            {/* Scrapbook Collage Mode */}
             {activeLayout === 'asymmetric' && (
-              <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-                {album.media.map((item, idx) => {
-                  const tilt =
-                    idx % 3 === 0 ? '-rotate-2' : idx % 3 === 1 ? 'rotate-2 lg:mt-14' : '-rotate-1';
-                  const isStamp = idx % 2 === 1;
-                  return (
-                    <figure
-                      key={item.id}
-                      className={`group relative transition-transform duration-500 hover:rotate-0 ${tilt} ${
-                        isLandscape(item.width, item.height) ? 'sm:col-span-2' : ''
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+                {album.media.map((item, idx) => (
+                  <figure
+                    key={item.id}
+                    className={`group ${idx % 3 === 1 ? 'lg:mt-16' : ''} ${
+                      isLandscape(item.width, item.height) ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onOpenLightbox(album, idx)}
+                      onMouseEnter={() => onCursorLabel('Phóng to', palette.accent)}
+                      onMouseLeave={() => onCursorLabel(null, null)}
+                      className={`relative block w-full cursor-pointer overflow-hidden ${
+                        isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4]'
                       }`}
                     >
-                      <WashiTape
-                        color={
-                          idx % 3 === 0
-                            ? 'rgba(244,182,199,0.85)'
-                            : idx % 3 === 1
-                              ? 'rgba(212,240,229,0.88)'
-                              : 'rgba(227,194,138,0.85)'
-                        }
-                        pattern={idx % 2 === 0 ? 'stripe' : 'dot'}
-                        rotate={idx % 2 === 0 ? -9 : 9}
-                        className="absolute -top-3 left-1/2 z-20 -translate-x-1/2"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => onOpenLightbox(album, idx)}
-                        onMouseEnter={() => onCursorLabel('Phóng to', palette.accent)}
-                        onMouseLeave={() => onCursorLabel(null, null)}
-                        className={`relative block w-full cursor-pointer text-left ${
-                          isStamp
-                            ? 'stamp-frame'
-                            : 'bg-[#FFFAF2] p-3 pb-10 polaroid-shadow sm:p-4 sm:pb-12'
-                        }`}
-                      >
-                        <div
-                          className={`overflow-hidden ${
-                            isLandscape(item.width, item.height) ? 'aspect-[3/2]' : 'aspect-[3/4]'
-                          }`}
-                        >
-                          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
-                            <SafeMedia
-                              src={item.src}
-                              alt={item.caption ?? `${album.title} - ${idx + 1}`}
-                              type={item.type}
-                              poster={item.poster}
-                            />
-                          </div>
-                        </div>
-                        {!isStamp && (
-                          <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                            <span className="font-script truncate text-lg text-[#5C1024]">
-                              {item.caption ?? `Khoảnh khắc ${idx + 1}`}
-                            </span>
-                            <span className="text-[11px] text-[#8A6170] tabular-nums">
-                              #{String(idx + 1).padStart(2, '0')}
-                            </span>
-                          </div>
-                        )}
-                      </button>
-                      {isStamp && (
-                        <figcaption className="mt-2 flex justify-between gap-4 text-xs" style={{ color: palette.muted }}>
-                          <span className="font-script text-lg" style={{ color: palette.text }}>
-                            {item.caption ?? `Khung hình ${idx + 1}`}
-                          </span>
-                          <span className="tabular-nums">#{String(idx + 1).padStart(2, '0')}</span>
-                        </figcaption>
-                      )}
-                    </figure>
-                  );
-                })}
+                      <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]">
+                        <SafeMedia
+                          src={item.src}
+                          alt={item.caption ?? `${album.title} - ${idx + 1}`}
+                          type={item.type}
+                          poster={item.poster}
+                        />
+                      </div>
+                    </button>
+                    <figcaption className="mt-3 flex justify-between gap-4 text-xs" style={{ color: palette.muted }}>
+                      <span>{item.caption ?? `Khung hình ${idx + 1}`}</span>
+                      <span className="tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             )}
           </div>
@@ -668,11 +564,11 @@ export function AlbumDetailModal({
                   color: prevAlbum.palette.text,
                   borderColor: prevAlbum.palette.border,
                 }}
-                className="group cursor-pointer border border-dashed p-6 text-left transition-transform hover:-translate-y-0.5 sm:p-8"
+                className="group cursor-pointer border p-6 text-left transition-transform hover:-translate-y-0.5 sm:p-8"
               >
                 <span className="inline-flex items-center gap-2 text-xs" style={{ color: prevAlbum.palette.muted }}>
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>Chương trước</span>
+                  <span>Bộ ảnh trước</span>
                 </span>
                 <p className="font-display mt-2 text-2xl italic sm:text-3xl">{prevAlbum.title}</p>
               </button>
@@ -686,10 +582,10 @@ export function AlbumDetailModal({
                   color: nextAlbum.palette.text,
                   borderColor: nextAlbum.palette.border,
                 }}
-                className="group cursor-pointer border border-dashed p-6 text-left transition-transform hover:-translate-y-0.5 sm:p-8 sm:text-right"
+                className="group cursor-pointer border p-6 text-left transition-transform hover:-translate-y-0.5 sm:p-8 sm:text-right"
               >
-                <span className="inline-flex items-center justify-end gap-2 text-xs" style={{ color: nextAlbum.palette.muted }}>
-                  <span>Chương tiếp theo</span>
+                <span className="inline-flex items-center gap-2 text-xs" style={{ color: nextAlbum.palette.muted }}>
+                  <span>Bộ ảnh tiếp theo</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>
                 <p className="font-display mt-2 text-2xl italic sm:text-3xl">{nextAlbum.title}</p>

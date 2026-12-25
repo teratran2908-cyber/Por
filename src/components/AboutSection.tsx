@@ -1,20 +1,15 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Download } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import type { ModelProfile } from '../types/portfolio';
 import { MagneticButton } from './MagneticButton';
 import { SafeMedia } from './SafeMedia';
 import {
-  BlossomFlower,
-  ButterflyMotif,
-  HandDrawnSwirl,
-  PearlCorner,
-  RibbonBow,
-  SparkleCluster,
-  TornPaperDivider,
-  WashiTape,
-  WaxSeal,
-} from './ScrapbookOrnaments';
+  ArchitecturalGridOverlay,
+  EditorialCornerBrackets,
+  EditorialRule,
+  RegistrationMark,
+} from './EditorialMotifs';
 
 interface AboutSectionProps {
   profile: ModelProfile;
@@ -28,7 +23,7 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
     offset: ['start end', 'end start'],
   });
   const mainY = useTransform(scrollYProgress, [0, 1], [-18, 28]);
-  const floatY = useTransform(scrollYProgress, [0, 1], [34, -34]);
+  const floatY = useTransform(scrollYProgress, [0, 1], [38, -38]);
 
   const specs = [
     { label: 'Họ và tên', value: profile.fullName },
@@ -45,154 +40,111 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
     <section
       ref={sectionRef}
       id="ve-toi"
-      className="journal-dots relative overflow-hidden bg-[#FFF8EC] pt-16 text-[#2A1522] sm:pt-24 lg:pt-28"
+      className="monograph-paper relative overflow-hidden bg-[#F2EDE4] py-24 text-[#121012] sm:py-28 lg:py-32"
     >
-      {/* Subtle watercolor blush & lavender ambient washes */}
+      {/* Architectural espresso/cobalt color-block anchor on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#F9DFE6]/75 blur-3xl"
+        className="pointer-events-none absolute top-0 left-0 hidden h-[64%] w-[34%] bg-[#111014] lg:block"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-[#E8DCF8]/75 blur-3xl"
-      />
+      <ArchitecturalGridOverlay tone="light" />
 
-      <div className="relative mx-auto max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-14 lg:pb-28">
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-16">
-          {/* Layered Scrapbook Diary Portrait Collage */}
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Editorial Magazine Portrait Composition */}
           <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <motion.div
               style={{ y: mainY }}
-              className="relative -rotate-[2deg] transition-transform duration-500 hover:rotate-0"
+              className="relative"
             >
-              <WashiTape
-                color="rgba(244, 182, 199, 0.85)"
-                pattern="stripe"
-                rotate={-10}
-                className="absolute -top-3 left-1/2 z-20 -translate-x-1/2"
-              />
-              <RibbonBow
-                color="#C62849"
-                accent="#FFF8EC"
-                className="absolute -top-8 -right-6 z-20 h-16 w-24 rotate-[14deg]"
-              />
-              <BlossomFlower
-                petalColor="#DFC9FA"
-                centerColor="#E3C28A"
-                className="animate-float-gentle absolute -bottom-6 -left-6 z-20 h-16 w-16"
-              />
-              <div className="lace-frame">
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#F1E6DC]">
-                  <SafeMedia
-                    src={profile.portraitImage}
-                    alt={`Chân dung ${profile.stageName}`}
-                    objectPosition="50% 18%"
-                  />
-                </div>
-                <p className="font-script mt-2.5 text-center text-2xl text-[#A1182F]">
-                  {profile.stageName} · Hà Nội
-                </p>
+              <EditorialCornerBrackets color="rgba(212, 190, 152, 0.72)" />
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#DDD5C7] shadow-[0_32px_70px_-24px_rgba(0,0,0,0.45)]">
+                <SafeMedia
+                  src={profile.portraitImage}
+                  alt={`Chân dung ${profile.stageName}`}
+                  objectPosition="50% 18%"
+                />
               </div>
-              <PearlCorner className="absolute -right-2 -bottom-2 z-20 h-14 w-14 rotate-90" />
+              <div className="mt-3 flex items-center justify-between text-[11px] tracking-[0.16em] text-[#59504A] lg:text-[#C9CDD6]">
+                <span className="lg:text-[#59504A]">Chân dung biên tập</span>
+                <span className="tabular-nums text-[#5A0D1F]">09 / 03</span>
+              </div>
             </motion.div>
 
-            {/* Overlapping secondary postage-stamp portrait */}
             <motion.div
               style={{ y: floatY }}
-              className="absolute -right-4 -bottom-10 z-20 hidden w-[168px] rotate-[5deg] sm:block lg:-right-12 lg:w-[196px]"
+              className="absolute -right-4 -bottom-10 hidden w-[170px] border border-[#121012]/18 bg-[#F2EDE4] p-2 shadow-2xl sm:block lg:-right-12 lg:w-[196px]"
             >
-              <WaxSeal
-                label="TT"
-                color="#8C1830"
-                textColor="#FAEBC0"
-                className="absolute -top-6 -right-4 z-30 h-14 w-14"
-              />
-              <div className="stamp-frame">
-                <div className="aspect-[3/4] overflow-hidden">
-                  <SafeMedia
-                    src={profile.secondaryPortrait}
-                    alt="Tera Trần trong Việt phục"
-                    objectPosition="50% 18%"
-                  />
-                </div>
+              <div className="aspect-[3/4] overflow-hidden">
+                <SafeMedia
+                  src={profile.secondaryPortrait}
+                  alt="Tera Trần trong Việt phục"
+                  objectPosition="50% 18%"
+                />
               </div>
             </motion.div>
           </div>
 
-          {/* Open Magazine Diary Profile Spread */}
+          {/* Open Magazine Model Dossier Spread */}
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.72 }}
-            className="relative lg:col-span-7 lg:pl-8"
+            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 lg:pl-10"
           >
-            <ButterflyMotif
-              primary="#E8DCF8"
-              secondary="#A1182F"
-              className="absolute -top-6 right-0 hidden h-14 w-14 sm:block"
-            />
-            <p className="font-script text-2xl text-[#A1182F] sm:text-3xl">
-              Trang nhật ký · Hồ sơ người mẫu
-            </p>
-            <h2 className="font-display mt-1 text-[clamp(2.8rem,5.8vw,4.8rem)] leading-[0.95] font-semibold text-[#2A1522]">
+            <div className="flex items-center gap-2.5 text-[11px] tracking-[0.24em] text-[#5A0D1F]">
+              <RegistrationMark color="#5A0D1F" className="h-3.5 w-3.5" />
+              <span>Hồ sơ người mẫu · Model Dossier</span>
+            </div>
+
+            <h2 className="font-display mt-3 text-[clamp(3rem,6vw,5.2rem)] leading-[0.92] font-medium text-[#121012]">
               {profile.stageName}
-              <span className="font-editorial mt-1 block text-2xl font-normal italic text-[#1D3FA8] sm:text-3xl">
+              <span className="font-editorial mt-1.5 block text-2xl font-normal italic text-[#0E2368] sm:text-3xl">
                 {profile.fullName} · {profile.location}
               </span>
             </h2>
-            <HandDrawnSwirl color="#DF9CB0" className="mt-2 h-6 w-48" />
+
+            <EditorialRule color="rgba(90, 13, 31, 0.32)" className="my-7 max-w-xs" />
 
             {profile.manifestoQuote && (
-              <blockquote className="font-editorial relative mt-6 border-l-2 border-dashed border-[#A1182F]/50 pl-5 text-xl leading-snug italic text-[#5C1024] sm:text-2xl">
+              <blockquote className="font-editorial text-2xl leading-snug italic text-[#3F0B16] sm:text-[1.75rem]">
                 “{profile.manifestoQuote}”
               </blockquote>
             )}
 
-            <p className="mt-6 max-w-2xl text-[15px] leading-[1.82] text-[#3F2834]">
+            <p className="mt-5 max-w-2xl text-[15px] leading-[1.82] text-[#2B2623]">
               {profile.bioIntro}
             </p>
 
-            {/* Scrapbook index card specs */}
-            <div className="relative mt-9 bg-[#FFFAF2] p-5 shadow-[0_14px_30px_-14px_rgba(92,16,36,0.22)] ring-1 ring-dashed ring-[#A1182F]/25 sm:p-6">
-              <WashiTape
-                color="rgba(212, 240, 229, 0.85)"
-                pattern="dot"
-                rotate={-4}
-                className="absolute -top-3 right-8"
-              />
-              <SparkleCluster
-                color="#E3C28A"
-                className="absolute -bottom-4 -left-4 h-10 w-10"
-              />
-              <dl className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-                {specs.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-baseline justify-between gap-4 border-b border-dashed border-[#A1182F]/18 py-2.5 text-[13px]"
-                  >
-                    <dt className="text-[#7A5161]">{item.label}</dt>
-                    <dd className="text-right font-semibold text-[#2A1522] tabular-nums">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            {/* Razor-thin architectural model stats ledger */}
+            <dl className="mt-10 grid grid-cols-1 gap-x-12 border-t border-[#121012]/18 sm:grid-cols-2">
+              {specs.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-baseline justify-between gap-4 border-b border-[#121012]/12 py-3 text-[13px]"
+                >
+                  <dt className="text-[#625951]">{item.label}</dt>
+                  <dd className="text-right font-medium text-[#121012] tabular-nums">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* Fields list as flowing editorial note */}
+            {/* Editorial fields list (quiet unboxed prose) */}
             {profile.fields && profile.fields.length > 0 && (
-              <div className="mt-8">
-                <p className="font-script text-xl text-[#1D3FA8]">
-                  Lĩnh vực &amp; phong cách thế mạnh
+              <div className="mt-9">
+                <p className="text-[11px] tracking-[0.2em] text-[#625951]">
+                  Lĩnh vực hoạt động
                 </p>
-                <p className="mt-1.5 text-sm leading-loose text-[#3F2834]">
+                <p className="mt-2.5 text-sm leading-loose text-[#121012]">
                   {profile.fields.map((field, idx) => (
                     <span key={field}>
-                      <span className="font-medium">{field}</span>
+                      <span>{field}</span>
                       {idx < profile.fields!.length - 1 && (
-                        <span aria-hidden="true" className="mx-2.5 text-[#DF9CB0]">
-                          ❀
+                        <span aria-hidden="true" className="mx-2.5 text-[#5A0D1F]">
+                          /
                         </span>
                       )}
                     </span>
@@ -201,28 +153,26 @@ export function AboutSection({ profile, onBook }: AboutSectionProps) {
               </div>
             )}
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-5">
               <MagneticButton
                 onClick={onBook}
-                className="cursor-pointer rounded-full bg-gradient-to-r from-[#A1182F] to-[#1D3FA8] px-7 py-3.5 text-xs font-medium tracking-wide text-[#FFF8EC] whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(161,24,47,0.28)] transition-all hover:brightness-110"
+                className="inline-flex cursor-pointer items-center gap-2 border border-[#111014] bg-[#111014] px-7 py-3.5 text-xs font-medium tracking-[0.08em] text-[#F2EDE4] whitespace-nowrap shrink-0 transition-colors hover:border-[#5A0D1F] hover:bg-[#5A0D1F]"
               >
-                Liên hệ hợp tác
+                <span>Liên hệ hợp tác</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
               </MagneticButton>
               <a
                 href="./Tera-Tran-CV-Comp-Card.pdf"
                 download="Tera-Tran-CV-Comp-Card.pdf"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-dashed border-[#A1182F]/45 bg-[#FFFAF2] px-6 py-3 text-xs font-semibold tracking-wide text-[#5C1024] whitespace-nowrap shrink-0 transition-colors hover:border-[#A1182F] hover:bg-[#F9DFE6]"
+                className="inline-flex items-center gap-2 border border-[#121012]/35 bg-transparent px-6 py-3.5 text-xs font-medium tracking-[0.08em] text-[#121012] whitespace-nowrap shrink-0 transition-colors hover:border-[#5A0D1F] hover:text-[#5A0D1F]"
               >
-                <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <Download className="h-3.5 w-3.5" strokeWidth={1.7} />
                 <span>Tải CV / Comp Card (PDF)</span>
               </a>
             </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Torn paper edge into romantic postcard contact section */}
-      <TornPaperDivider fill="#5A0F24" className="-mb-px" />
     </section>
   );
 }

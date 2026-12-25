@@ -10,7 +10,6 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { IntroCurtain } from './components/IntroCurtain';
 import { LightboxModal } from './components/LightboxModal';
-import { BlossomFlower, FloatingPetalsLayer } from './components/ScrapbookOrnaments';
 import { StudioManagerModal } from './components/StudioManagerModal';
 import type { Album, BookingInquiry, ModelProfile } from './types/portfolio';
 import {
@@ -86,9 +85,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FBF1F0] text-[#2A1522]">
+      <div className="min-h-screen bg-[#070709] text-[#F2EDE4]">
         <IntroCurtain />
-        <FloatingPetalsLayer />
         <EditorialCursor label={cursorState.label} color={cursorState.color} />
 
         <Header onNavigate={handleNavigate} />
@@ -128,50 +126,43 @@ export default function App() {
           />
         </main>
 
-        {/* Warm pastel scrapbook footer */}
-        <footer className="paper-texture relative bg-[#FBF1F0] px-5 py-10 text-[#5C1024] sm:px-8 lg:px-14">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-5 border-t border-dashed border-[#A1182F]/25 pt-8 text-xs sm:flex-row">
-            <div className="flex items-center gap-2.5">
-              <BlossomFlower
-                petalColor="#DF9CB0"
-                centerColor="#E3C28A"
-                className="h-7 w-7"
-              />
-              <p className="font-display text-2xl italic text-[#A1182F]">
-                {profile.stageName}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 font-medium">
+        {/* Minimalist luxury editorial footer */}
+        <footer className="border-t border-[#F2EDE4]/12 bg-[#070709] px-5 py-10 text-[#C9CDD6]/65 sm:px-8 lg:px-14">
+          <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-5 text-xs sm:flex-row">
+            <p className="font-display text-xl italic text-[#F2EDE4]">
+              {profile.stageName}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-7 tracking-[0.06em]">
               <button
                 type="button"
                 onClick={() => handleNavigate('trang-chu')}
-                className="cursor-pointer transition-colors hover:text-[#1D3FA8]"
+                className="cursor-pointer transition-colors hover:text-[#D4BE98]"
               >
                 Trang chủ
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('bo-anh')}
-                className="cursor-pointer transition-colors hover:text-[#1D3FA8]"
+                className="cursor-pointer transition-colors hover:text-[#D4BE98]"
               >
                 Bộ ảnh
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('ve-toi')}
-                className="cursor-pointer transition-colors hover:text-[#1D3FA8]"
+                className="cursor-pointer transition-colors hover:text-[#D4BE98]"
               >
                 Về tôi
               </button>
               <button
                 type="button"
                 onClick={() => handleNavigate('lien-he')}
-                className="cursor-pointer transition-colors hover:text-[#1D3FA8]"
+                className="cursor-pointer transition-colors hover:text-[#D4BE98]"
               >
                 Liên hệ
               </button>
             </div>
-            <p className="text-[#7A5161] tabular-nums">
+            <p className="tabular-nums">
               © {new Date().getFullYear()} {profile.fullName}
             </p>
           </div>

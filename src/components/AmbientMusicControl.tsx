@@ -16,16 +16,16 @@ export function AmbientMusicControl() {
       onClick={handleToggle}
       aria-label={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
       title={playing ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-      className={`fixed bottom-5 left-5 z-40 inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 shadow-md backdrop-blur-xl transition-all duration-200 ${
+      className={`fixed bottom-5 left-5 z-40 inline-flex cursor-pointer items-center gap-2.5 border px-3.5 py-2 text-xs font-medium tracking-[0.06em] whitespace-nowrap shrink-0 backdrop-blur-xl transition-colors duration-200 ${
         playing
-          ? 'border-[#FAEBC0]/80 bg-gradient-to-r from-[#A1182F] to-[#1D3FA8] text-[#FFF8EC]'
-          : 'border-[#A1182F]/30 bg-[#FFFAF2]/92 text-[#5C1024] hover:border-[#A1182F] hover:bg-[#F9DFE6]'
+          ? 'border-[#D4BE98] bg-[#F2EDE4] text-[#070709]'
+          : 'border-[#F2EDE4]/24 bg-[#070709]/82 text-[#F2EDE4] hover:border-[#D4BE98] hover:text-[#D4BE98]'
       }`}
     >
       {playing ? (
-        <Volume2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+        <Volume2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
       ) : (
-        <VolumeX className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+        <VolumeX className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
       )}
       <span className="hidden sm:inline">
         {playing ? 'Đang phát nhạc' : 'Nhạc nền'}

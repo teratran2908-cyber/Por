@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { Album, ModelProfile } from '../types/portfolio';
 import { MagneticButton } from './MagneticButton';
 import { SafeMedia } from './SafeMedia';
 import {
-  BlossomFlower,
-  ButterflyMotif,
-  CircularStampText,
-  HandDrawnSwirl,
-  PearlCorner,
-  RibbonBow,
-  SparkleCluster,
-  TornPaperDivider,
-  WashiTape,
-  WaxSeal,
-} from './ScrapbookOrnaments';
+  ArchitecturalGridOverlay,
+  ChromeRing,
+  CircularEditionSeal,
+  EditorialCornerBrackets,
+  RegistrationMark,
+  SculpturalArc,
+} from './EditorialMotifs';
 
 interface HeroSectionProps {
   profile: ModelProfile;
@@ -38,184 +34,190 @@ export function HeroSection({
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollY } = useScroll();
-  const centerY = useTransform(scrollY, [0, 850], [0, 65]);
-  const leftPolaroidY = useTransform(scrollY, [0, 850], [0, -55]);
-  const rightStampY = useTransform(scrollY, [0, 850], [0, 90]);
+  const mainPlateY = useTransform(scrollY, [0, 900], [0, 72]);
+  const titleY = useTransform(scrollY, [0, 900], [0, -34]);
+  const insetY = useTransform(scrollY, [0, 900], [0, -68]);
 
   useEffect(() => {
     if (slides.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 5600);
+    }, 6200);
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
   const current = slides[activeIndex] ?? slides[0];
-  const leftLook = featuredAlbums.find((a) => a.id === 'giac-mo-trang') ?? slides[1] ?? current;
-  const rightLook = featuredAlbums.find((a) => a.id === 'hong-nhan-giua-thac-ngan') ?? slides[2] ?? current;
+  const secondaryLook =
+    featuredAlbums.find((a) => a.id === 'hong-nhan-giua-thac-ngan') ??
+    slides[1] ??
+    current;
 
   return (
     <section
       id="trang-chu"
-      className="paper-texture relative overflow-hidden pt-20 text-[#2A1522]"
+      className="film-grain relative overflow-hidden bg-[#070709] pt-16 text-[#F2EDE4]"
       style={{
-        backgroundColor: '#FBEAF0',
         backgroundImage:
-          'radial-gradient(ellipse 58% 50% at 15% 22%, rgba(232, 220, 248, 0.92), transparent 68%), radial-gradient(ellipse 55% 48% at 88% 20%, rgba(250, 235, 192, 0.85), transparent 65%), radial-gradient(ellipse 60% 52% at 62% 88%, rgba(212, 240, 229, 0.72), transparent 68%), radial-gradient(rgba(92,16,36,0.05) 1px, transparent 0)',
-        backgroundSize: '100% 100%, 100% 100%, 100% 100%, 26px 26px',
+          'radial-gradient(ellipse 56% 52% at 68% 36%, rgba(90, 13, 31, 0.42), transparent 66%), radial-gradient(ellipse 46% 48% at 14% 78%, rgba(17, 46, 142, 0.28), transparent 66%), radial-gradient(ellipse 40% 42% at 88% 82%, rgba(11, 65, 53, 0.24), transparent 68%)',
       }}
     >
-      {/* Decorative Ambient Ornaments floating around hero canvas */}
-      <BlossomFlower
-        petalColor="#F1A8BE"
-        centerColor="#E7BA68"
-        className="animate-float-gentle absolute top-24 left-[4%] h-14 w-14 opacity-90 sm:h-20 sm:w-20"
-      />
-      <ButterflyMotif
-        primary="#D4BDF7"
-        secondary="#5C1024"
-        className="absolute top-28 right-[6%] h-14 w-16 opacity-95 sm:h-20 sm:w-24"
-      />
-      <SparkleCluster
-        color="#D49E3B"
-        className="absolute bottom-40 left-[10%] hidden h-12 w-12 sm:block"
-      />
-      <BlossomFlower
-        petalColor="#FAEBC0"
-        centerColor="#A1182F"
-        className="absolute right-[10%] bottom-36 hidden h-16 w-16 opacity-85 lg:block"
+      {/* Subtle architectural magazine grid lines */}
+      <ArchitecturalGridOverlay tone="dark" />
+
+      {/* Sculptural abstract curve behind composition */}
+      <SculpturalArc
+        color="rgba(212, 190, 152, 0.22)"
+        className="absolute top-24 left-1/2 hidden h-64 w-[680px] -translate-x-1/2 lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-8 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-24">
-        {/* Top scrapbook header strip */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#A1182F]/25 pb-4 text-xs text-[#5C1024]">
-          <span className="font-script text-xl text-[#A1182F]">
-            Cuốn sổ lưu niệm thời trang · Hà Nội
-          </span>
-          <span className="tabular-nums tracking-wider">
-            Số 01 – {String(featuredAlbums.length).padStart(2, '0')} · {profile.stageName}
-          </span>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-8 pb-16 sm:px-8 lg:px-14 lg:pt-12 lg:pb-20">
+        {/* Top magazine editorial metadata line (zero pills) */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#F2EDE4]/14 pb-4 text-[11px] tracking-[0.2em] text-[#C9CDD6]/80">
+          <div className="flex items-center gap-3">
+            <RegistrationMark className="h-3.5 w-3.5" />
+            <span>Hồ sơ biên tập · Hà Nội, Việt Nam</span>
+          </div>
+          <div className="flex items-center gap-4 tabular-nums">
+            <span>{featuredAlbums.length} bộ ảnh tuyển chọn</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#D4BE98]">Ấn phẩm 2025</span>
+          </div>
         </div>
 
-        {/* Center multi-layer scrapbook collage stage */}
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          {/* Left Side: Expressive Name + Tilted Mini Polaroid */}
-          <div className="relative z-20 lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75 }}
-            >
-              <p className="font-script text-2xl text-[#A1182F] sm:text-3xl">
-                Thế giới hình ảnh của
+        {/* Main Asymmetric Avant-Garde Cover Stage */}
+        <div className="relative grid grid-cols-1 items-center gap-12 lg:min-h-[690px] lg:grid-cols-12 lg:gap-8">
+          {/* Left Typographic Column — Layered Bold Display overlapping into image column */}
+          <motion.div
+            style={{ y: titleY }}
+            className="relative z-20 flex flex-col justify-between lg:col-span-6 lg:pr-6"
+          >
+            <div>
+              <p className="text-xs tracking-[0.22em] text-[#D4BE98]">
+                Người mẫu tự do · {profile.fullName}
               </p>
 
-              <h1 className="font-display mt-1 leading-[0.86] tracking-tight">
-                <span className="block text-[clamp(4rem,9vw,7.6rem)] font-bold text-[#5C1024]">
+              {/* Monumental editorial masthead crossing into right frame */}
+              <h1 className="font-display mt-4 leading-[0.86] tracking-[-0.025em]">
+                <motion.span
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="block text-[clamp(4.4rem,10vw,8.8rem)] font-medium text-[#F2EDE4] lg:-mr-28"
+                >
                   Tera
-                </span>
-                <span className="block pl-6 text-[clamp(4.4rem,9.8vw,8.2rem)] font-semibold italic text-[#1D3FA8] sm:pl-14">
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0, y: 32 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.86, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-chrome block pl-8 text-[clamp(4.6rem,10.6vw,9.2rem)] font-normal italic sm:pl-16 lg:-mr-36 lg:pl-20"
+                >
                   Trần
-                </span>
+                </motion.span>
               </h1>
 
-              <HandDrawnSwirl
-                color="#DF7C9A"
-                className="-mt-1 ml-2 h-8 w-56 sm:w-72"
-              />
-
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#462637] sm:text-[15px]">
-                {profile.tagline} — nơi tạp chí thời trang giao thoa cùng nét
-                mộng mơ cổ tích và sổ lưu niệm cắt dán sáng tạo.
+              <p className="font-editorial mt-7 max-w-md text-xl leading-relaxed italic text-[#D8CFC0] sm:text-2xl">
+                “{profile.manifestoQuote}”
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <p className="mt-4 max-w-md text-[13px] leading-relaxed text-[#C9CDD6]/75">
+                {profile.tagline} — Biến hóa linh hoạt giữa điện ảnh Á Đông,
+                thời trang cao cấp, chân dung nghệ thuật và di sản Việt phục.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-6">
                 <MagneticButton
                   onClick={onExplore}
-                  className="cursor-pointer bg-[#A1182F] px-7 py-3.5 text-xs font-medium tracking-wide text-[#FFF8EC] whitespace-nowrap shrink-0 shadow-[0_12px_28px_rgba(161,24,47,0.3)] transition-colors hover:bg-[#1D3FA8]"
+                  className="inline-flex cursor-pointer items-center gap-2.5 border border-[#F2EDE4] bg-[#F2EDE4] px-7 py-3.5 text-xs font-medium tracking-[0.1em] text-[#070709] whitespace-nowrap shrink-0 transition-colors hover:border-[#D4BE98] hover:bg-[#D4BE98]"
                 >
-                  Khám phá bộ ảnh ✦
+                  <span>Khám phá bộ ảnh</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
                 </MagneticButton>
                 <button
                   type="button"
                   onClick={onBook}
-                  className="cursor-pointer border-b-2 border-dashed border-[#5C1024]/50 pb-1 font-script text-xl text-[#5C1024] transition-colors hover:border-[#A1182F] hover:text-[#A1182F]"
+                  className="cursor-pointer border-b border-[#D4BE98]/65 pb-1 text-xs font-medium tracking-[0.1em] text-[#D4BE98] whitespace-nowrap shrink-0 transition-colors hover:border-[#F2EDE4] hover:text-[#F2EDE4]"
                 >
-                  Đặt lịch chụp hình
+                  Liên hệ &amp; Booking
                 </button>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Decorative tilted polaroid overlapping under text (desktop/tablet) */}
-            {leftLook && (
+            {/* Asymmetric overlapping secondary plate on desktop */}
+            {secondaryLook && (
               <motion.button
                 type="button"
-                style={{ y: leftPolaroidY }}
-                onClick={() => onOpenAlbum(leftLook)}
-                onMouseEnter={() => onCursorLabel('Xem!', '#A1182F')}
+                style={{ y: insetY }}
+                onClick={() => onOpenAlbum(secondaryLook)}
+                onMouseEnter={() => onCursorLabel('Mở ảnh', secondaryLook.palette.accent)}
                 onMouseLeave={() => onCursorLabel(null, null)}
-                whileHover={{ rotate: 0, scale: 1.04 }}
-                className="polaroid-shadow relative mt-10 hidden w-48 -rotate-6 cursor-pointer bg-[#FFFAF2] p-2.5 pb-7 text-left transition-transform sm:block lg:ml-6 lg:w-52"
+                className="group relative mt-12 hidden w-48 cursor-pointer text-left lg:block xl:ml-8"
               >
-                <WashiTape
-                  color="rgba(191, 162, 232, 0.8)"
-                  pattern="dot"
-                  rotate={-8}
-                  className="absolute -top-3 left-1/2 -translate-x-1/2"
-                />
-                <div className="aspect-[3/4] overflow-hidden">
-                  <SafeMedia
-                    src={leftLook.coverImage}
-                    alt={leftLook.title}
-                    objectPosition={leftLook.coverPosition ?? '50% 18%'}
-                  />
+                <div className="chrome-frame relative aspect-[3/4] overflow-hidden bg-[#111014]">
+                  <div className="h-full w-full transition-transform duration-700 group-hover:scale-105">
+                    <SafeMedia
+                      src={secondaryLook.coverImage}
+                      alt={secondaryLook.title}
+                      objectPosition={secondaryLook.coverPosition ?? '50% 18%'}
+                    />
+                  </div>
+                  <div className="chrome-sheen pointer-events-none absolute inset-0" />
                 </div>
-                <p className="font-script mt-2 text-center text-lg text-[#5C1024]">
-                  {leftLook.title}
-                </p>
+                <div className="mt-2.5 flex items-baseline justify-between gap-2 text-[11px] tracking-[0.12em] text-[#C9CDD6]/75">
+                  <span className="truncate">{secondaryLook.title}</span>
+                  <span className="text-[#D4BE98] tabular-nums">{secondaryLook.numberLabel}</span>
+                </div>
               </motion.button>
             )}
-          </div>
+          </motion.div>
 
-          {/* Right/Center Stage: Lace-framed main real hero portrait + Postage stamp inset */}
-          <div className="relative lg:col-span-7">
+          {/* Right Column: Monumental Framed Real Cover Photograph */}
+          <div className="relative lg:col-span-6">
             <motion.div
-              style={{ y: centerY }}
-              className="relative mx-auto max-w-[460px] lg:max-w-[500px]"
+              style={{ y: mainPlateY }}
+              className="relative mx-auto max-w-[520px] lg:max-w-none"
             >
-              {/* Rotating circular stamp badge */}
-              <CircularStampText
-                id="hero-circular-stamp"
-                color="#A1182F"
-                className="absolute -top-10 -left-10 z-30 hidden h-28 w-28 sm:block"
+              {/* Brushed Chrome sculptural ring peeking behind top-right corner */}
+              <ChromeRing
+                id="hero-chrome-ring"
+                className="absolute -top-12 -right-10 hidden h-44 w-44 opacity-55 sm:block"
               />
 
-              {/* Satin Ribbon Bow perched on top-right corner */}
-              <RibbonBow
-                color="#B81D3A"
-                accent="#FCE4EC"
-                className="absolute -top-9 -right-7 z-30 h-20 w-28 rotate-12"
+              {/* Razor-sharp rotating circular edition seal */}
+              <CircularEditionSeal
+                id="hero-edition-seal"
+                text="TERA TRẦN · EDITORIAL ARCHIVE · HANOI · "
+                color="#D4BE98"
+                className="absolute -bottom-12 -left-12 z-30 hidden h-28 w-28 sm:block"
               />
 
-              {/* Lace-edged vintage editorial frame */}
+              {/* Vertical spine coordinate label */}
+              <span
+                aria-hidden="true"
+                className="writing-vertical absolute top-0 -right-7 hidden text-[10px] tracking-[0.28em] text-[#C9CDD6]/55 xl:block"
+              >
+                {current ? `Số ${current.numberLabel} · ${current.categoryDetail}` : 'Editorial'}
+              </span>
+
               <div
                 onClick={() => current && onOpenAlbum(current)}
                 onMouseEnter={() =>
-                  onCursorLabel('Mở sổ ảnh', current?.palette.accent)
+                  onCursorLabel('Mở triển lãm', current?.palette.accent)
                 }
                 onMouseLeave={() => onCursorLabel(null, null)}
-                className="lace-frame group relative -rotate-1 cursor-pointer transition-transform duration-500 hover:rotate-0"
+                className="metallic-frame group relative cursor-pointer bg-[#111014]"
               >
-                <PearlCorner className="absolute top-1 left-1 z-20 h-14 w-14 opacity-85" />
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#EBDCE1]">
+                <EditorialCornerBrackets color="rgba(212, 190, 152, 0.72)" />
+
+                <div className="relative aspect-[3/4] max-h-[78vh] w-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     {current && (
                       <motion.div
                         key={current.id}
-                        initial={{ opacity: 0.2, scale: 1.06 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0.18, scale: 1.06, clipPath: 'inset(0% 0% 10% 0%)' }}
+                        animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
                         exit={{ opacity: 0.15, scale: 1.02 }}
-                        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                         className="absolute inset-0"
                       >
                         <SafeMedia
@@ -228,123 +230,100 @@ export function HeroSection({
                     )}
                   </AnimatePresence>
 
-                  {/* Soft bottom scrim for handwritten caption */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2A1522]/75 via-transparent to-transparent" />
+                  {/* Measured dark cinematic gradient scrim */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-[#070709]/15 to-transparent" />
+                  <div className="chrome-sheen pointer-events-none absolute inset-0" />
 
                   {current && (
-                    <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between text-[#FFF8EC]">
+                    <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 sm:right-7 sm:bottom-7 sm:left-7">
                       <div>
-                        <span className="text-[11px] tracking-widest opacity-85 tabular-nums">
-                          Số {current.numberLabel} · {current.category}
-                        </span>
-                        <p className="font-display text-2xl font-semibold italic sm:text-3xl">
-                          {current.title}
+                        <p className="text-[11px] tracking-[0.2em] text-[#D4BE98] tabular-nums">
+                          {current.numberLabel} · {current.category} · {current.year}
                         </p>
+                        <h2 className="font-display mt-1 text-3xl font-medium italic text-[#F2EDE4] sm:text-4xl">
+                          {current.title}
+                        </h2>
                       </div>
-                      <span className="font-script text-xl text-[#FAEBC0]">
-                        Xem →
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#F2EDE4]/40 bg-[#070709]/60 text-[#F2EDE4] backdrop-blur-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[#D4BE98]">
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
                       </span>
                     </div>
                   )}
                 </div>
-
-                {/* Washi tape bottom-left */}
-                <WashiTape
-                  color="rgba(250, 235, 192, 0.85)"
-                  pattern="stripe"
-                  rotate={-14}
-                  className="absolute -bottom-3 -left-5 z-20"
-                />
               </div>
 
-              {/* Wax Seal overlapping lower-right frame */}
-              <WaxSeal
-                label="TT"
-                color="#8C1830"
-                textColor="#FAEBC0"
-                className="absolute -right-5 -bottom-6 z-30 h-20 w-20 rotate-12"
-              />
-            </motion.div>
-
-            {/* Right Overlapping Postage Stamp real photo */}
-            {rightLook && (
-              <motion.button
-                type="button"
-                style={{ y: rightStampY }}
-                onClick={() => onOpenAlbum(rightLook)}
-                onMouseEnter={() => onCursorLabel('Mở!', rightLook.palette.accent)}
-                onMouseLeave={() => onCursorLabel(null, null)}
-                whileHover={{ rotate: 0, scale: 1.06 }}
-                className="stamp-frame absolute top-14 -right-2 z-20 hidden w-40 rotate-6 cursor-pointer transition-transform xl:block"
-              >
-                <div className="aspect-[3/4] overflow-hidden">
-                  <SafeMedia
-                    src={rightLook.coverImage}
-                    alt={rightLook.title}
-                    objectPosition={rightLook.coverPosition ?? '50% 18%'}
-                  />
+              {/* Minimal editorial look-selector rail */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#F2EDE4]/14 pt-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  {slides.map((slide, idx) => {
+                    const active = idx === activeIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        className={`cursor-pointer border-b pb-1 text-xs whitespace-nowrap shrink-0 tabular-nums transition-colors ${
+                          active
+                            ? 'border-[#D4BE98] text-[#F2EDE4]'
+                            : 'border-transparent text-[#C9CDD6]/55 hover:text-[#F2EDE4]'
+                        }`}
+                      >
+                        {slide.numberLabel}. {slide.title}
+                      </button>
+                    );
+                  })}
                 </div>
-                <p className="font-script mt-1.5 text-center text-base text-[#A1182F]">
-                  {rightLook.title}
-                </p>
-              </motion.button>
-            )}
-
-            {/* Interactive look switcher ribbon under portrait */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              {slides.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`cursor-pointer border px-3.5 py-1.5 text-xs font-medium tabular-nums transition-all ${
-                    idx === activeIndex
-                      ? 'border-[#A1182F] bg-[#A1182F] text-[#FFF8EC] -rotate-2 shadow-sm'
-                      : 'border-[#5C1024]/25 bg-[#FFFAF2]/80 text-[#5C1024] hover:border-[#A1182F]'
-                  }`}
-                >
-                  0{idx + 1} · {slide.title}
-                </button>
-              ))}
-            </div>
+              </div>
+            </motion.div>
           </div>
         </div>
 
-        {/* Scroll down invitation */}
-        <div className="mt-12 flex justify-center">
-          <button
-            type="button"
-            onClick={onExplore}
-            className="inline-flex cursor-pointer items-center gap-2 font-script text-2xl text-[#5C1024] transition-opacity hover:opacity-70"
-          >
-            <span>Lật mở những trang ảnh mộng mơ</span>
-            <ArrowDown className="h-4 w-4 text-[#A1182F]" strokeWidth={2} />
-          </button>
+        {/* Bottom Editorial Spec Bar */}
+        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-[#F2EDE4]/14 pt-6 text-xs sm:grid-cols-4 lg:mt-20">
+          <div>
+            <p className="text-[11px] tracking-[0.16em] text-[#C9CDD6]/55">Chiều cao</p>
+            <p className="mt-1 text-sm font-medium text-[#F2EDE4] tabular-nums">{profile.height}</p>
+          </div>
+          <div>
+            <p className="text-[11px] tracking-[0.16em] text-[#C9CDD6]/55">Số đo</p>
+            <p className="mt-1 text-sm font-medium text-[#F2EDE4] tabular-nums">{profile.measurements}</p>
+          </div>
+          <div>
+            <p className="text-[11px] tracking-[0.16em] text-[#C9CDD6]/55">Hoạt động tại</p>
+            <p className="mt-1 text-sm font-medium text-[#F2EDE4]">{profile.location}</p>
+          </div>
+          <div className="flex items-end sm:justify-end">
+            <button
+              type="button"
+              onClick={onExplore}
+              className="inline-flex cursor-pointer items-center gap-2 text-xs tracking-[0.12em] text-[#D4BE98] transition-colors hover:text-[#F2EDE4]"
+            >
+              <span>Xem lưu trữ</span>
+              <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.6} />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Playful colorful scalloped ticker ribbon */}
-      <div className="overflow-hidden border-y-2 border-dashed border-[#FFF8EC]/50 bg-gradient-to-r from-[#A1182F] via-[#7A3FA8] to-[#1D3FA8] py-3.5 text-[#FFF8EC]">
-        <div className="animate-marquee-left items-center gap-10 whitespace-nowrap">
+      {/* Sleek metallic editorial ticker ribbon */}
+      <div className="overflow-hidden border-y border-[#F2EDE4]/14 bg-[#0D0C10] py-4 text-[#C9CDD6]">
+        <div className="animate-marquee-left items-center gap-12 whitespace-nowrap">
           {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-10 pr-10">
-              <span className="font-script text-2xl">Thời trang cổ tích</span>
-              <span aria-hidden="true" className="text-[#FAEBC0]">❀</span>
-              <span className="font-display text-lg italic">Việt phục &amp; Áo dài</span>
-              <span aria-hidden="true" className="text-[#F9DFE6]">✦</span>
-              <span className="font-script text-2xl">Sổ lưu niệm nghệ thuật</span>
-              <span aria-hidden="true" className="text-[#D4F0E5]">❀</span>
-              <span className="font-display text-lg italic">Kimono điện ảnh</span>
-              <span aria-hidden="true" className="text-[#FAEBC0]">✦</span>
-              <span className="font-script text-2xl">Chân dung mộng mơ</span>
-              <span aria-hidden="true" className="text-[#F9DFE6]">❀</span>
+            <div key={dup} className="flex items-center gap-12 pr-12 text-sm tracking-[0.18em]">
+              <span className="font-editorial text-lg italic text-[#F2EDE4]">Thời trang cao cấp</span>
+              <span aria-hidden="true" className="text-[#D4BE98]">—</span>
+              <span className="font-display italic">Việt phục &amp; Áo dài</span>
+              <span aria-hidden="true" className="text-[#D4BE98]">—</span>
+              <span className="font-editorial text-lg italic text-[#F2EDE4]">Nghệ thuật đương đại</span>
+              <span aria-hidden="true" className="text-[#D4BE98]">—</span>
+              <span className="font-display italic">Kimono điện ảnh</span>
+              <span aria-hidden="true" className="text-[#D4BE98]">—</span>
+              <span className="font-editorial text-lg italic text-[#F2EDE4]">Chân dung ấn phẩm</span>
+              <span aria-hidden="true" className="text-[#D4BE98]">—</span>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Torn paper transition into Chapter 1 */}
-      <TornPaperDivider fill="#22102B" className="-mb-px" />
     </section>
   );
 }

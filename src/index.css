@@ -3,33 +3,33 @@
 @theme {
   --font-display: "Playfair Display", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-script: "Dancing Script", "Cormorant Garamond", cursive;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 
-  --color-blush: #f9dfe6;
-  --color-dusty-pink: #df9cb0;
-  --color-cherry: #a1182f;
-  --color-wine: #5c1024;
-  --color-lavender: #e8dcf8;
-  --color-lilac: #bfa2e8;
-  --color-cobalt: #1d3fa8;
-  --color-mint: #d4f0e5;
-  --color-butter: #faebc0;
-  --color-champagne: #e3c28a;
-  --color-cream: #fffaf2;
-  --color-ink: #2a1522;
+  --color-obsidian: #070709;
+  --color-charcoal: #111014;
+  --color-espresso: #231612;
+  --color-burgundy: #5A0D1F;
+  --color-wine: #731229;
+  --color-cobalt: #112E8E;
+  --color-emerald-deep: #0B4135;
+  --color-champagne: #D4BE98;
+  --color-beige-cold: #D8CFC0;
+  --color-ivory: #F2EDE4;
+  --color-chrome: #C9CDD6;
+  --color-slate-hairline: rgba(242, 237, 228, 0.16);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #fbf1f0;
-    color: #2a1522;
+    background-color: #070709;
+    color: #F2EDE4;
   }
 
   body {
     overflow-x: clip;
+    background-color: #070709;
   }
 
   .font-display {
@@ -42,118 +42,113 @@
     text-wrap: balance;
   }
 
-  .font-script {
-    font-family: var(--font-script);
-  }
-
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Tactile art-paper speckles & notebook dot grid */
-.paper-texture {
-  background-image:
-    radial-gradient(rgba(92, 16, 36, 0.055) 1px, transparent 0),
-    radial-gradient(rgba(29, 63, 168, 0.035) 1px, transparent 0);
-  background-size: 28px 28px, 42px 42px;
-  background-position: 0 0, 14px 14px;
-}
-
-.journal-dots {
-  background-image: radial-gradient(rgba(161, 24, 47, 0.16) 1.1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-.dark-grain {
-  background-image: radial-gradient(rgba(255, 244, 236, 0.07) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-/* Soft polaroid shadow with depth */
-.polaroid-shadow {
-  box-shadow:
-    0 18px 38px -12px rgba(42, 21, 34, 0.28),
-    0 4px 10px -4px rgba(42, 21, 34, 0.14);
-}
-
-/* Postage stamp perforated visual edge */
-.stamp-frame {
-  padding: 10px;
-  background-color: #fffaf2;
-  background-image: radial-gradient(transparent 4px, #fffaf2 4.5px);
-  box-shadow: 0 14px 30px -10px rgba(42, 21, 34, 0.26);
-  border: 2px dashed rgba(161, 24, 47, 0.35);
-}
-
-/* Vintage lace scalloped inner border */
-.lace-frame {
-  position: relative;
-  padding: 12px;
-  background: #fff9f2;
-  box-shadow: 0 18px 40px -14px rgba(92, 16, 36, 0.28);
-  outline: 2px dotted rgba(223, 156, 176, 0.85);
-  outline-offset: -6px;
-}
-
-/* 35mm filmstrip perforated rail */
-.film-sprockets {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 12px,
-    rgba(255, 248, 236, 0.82) 12px,
-    rgba(255, 248, 236, 0.82) 24px,
-    transparent 24px,
-    transparent 34px
+/* Brushed metallic chrome gradient text */
+.text-chrome {
+  background: linear-gradient(
+    118deg,
+    #9EA4B0 0%,
+    #F5F7FA 28%,
+    #B6BCC8 52%,
+    #FFFFFF 76%,
+    #888F9E 100%
   );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Vertical spine text */
+.text-champagne-foil {
+  background: linear-gradient(
+    120deg,
+    #A68C64 0%,
+    #EFE2C6 34%,
+    #C4AC82 60%,
+    #F7EEDB 84%,
+    #9A8059 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fine cinematic 35mm film grain overlay */
+.film-grain {
+  position: relative;
+}
+
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Subtle glossy metallic light sweep over editorial photography */
+.chrome-sheen {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(242, 237, 228, 0.09) 46%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .chrome-sheen {
+  transform: translateX(100%);
+}
+
+/* Fine print paper micro-texture for ivory monograph bands */
+.monograph-paper {
+  background-image:
+    linear-gradient(to right, rgba(17, 16, 20, 0.03) 1px, transparent 1px),
+    radial-gradient(rgba(17, 16, 20, 0.04) 0.7px, transparent 0);
+  background-size: 120px 100%, 24px 24px;
+}
+
+/* Architectural vertical text */
 .writing-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;
 }
 
-/* Gentle scrapbook floating & petal drift */
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(4deg);
-  }
+/* Editorial hairlines & metallic plate frame */
+.metallic-frame {
+  position: relative;
+  border: 1px solid rgba(212, 190, 152, 0.34);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.78);
 }
 
-@keyframes flutter {
-  0%,
-  100% {
-    transform: scaleX(1) rotate(-6deg);
-  }
-  50% {
-    transform: scaleX(0.76) rotate(4deg);
-  }
+.chrome-frame {
+  position: relative;
+  border: 1px solid rgba(201, 205, 214, 0.38);
+  box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.8);
 }
 
-@keyframes petal-drift {
-  0% {
-    transform: translate3d(0, -20px, 0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.78;
-  }
-  85% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(60px, 95vh, 0) rotate(260deg);
-    opacity: 0;
-  }
+/* 35mm perforated cinema edge (used discreetly inside street editorial) */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    rgba(242, 237, 228, 0.55) 12px,
+    rgba(242, 237, 228, 0.55) 22px,
+    transparent 22px,
+    transparent 34px
+  );
 }
 
-@keyframes spin-slow {
+/* Slow cinematic editorial rotation & marquee */
+@keyframes spin-ultra-slow {
   from {
     transform: rotate(0deg);
   }
@@ -162,20 +157,10 @@
   }
 }
 
-.animate-float-gentle {
-  animation: float-gentle 5.8s ease-in-out infinite;
+.animate-spin-ultra-slow {
+  animation: spin-ultra-slow 44s linear infinite;
 }
 
-.animate-flutter {
-  animation: flutter 2.8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
-}
-
-/* Dual-direction kinetic marquee ribbons */
 @keyframes marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
@@ -197,13 +182,13 @@
 .animate-marquee-left {
   display: flex;
   width: max-content;
-  animation: marquee-left 28s linear infinite;
+  animation: marquee-left 38s linear infinite;
 }
 
 .animate-marquee-right {
   display: flex;
   width: max-content;
-  animation: marquee-right 34s linear infinite;
+  animation: marquee-right 42s linear infinite;
 }
 
 .animate-marquee-left:hover,
@@ -222,9 +207,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,
-  .animate-float-gentle,
-  .animate-flutter,
-  .animate-spin-slow {
+  .animate-spin-ultra-slow {
     animation: none;
   }
 }
